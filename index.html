@@ -46,7 +46,6 @@
     .hidden { display: none !important; }
     .container { max-width: 1160px; width: 100%; margin: 0 auto; padding: 0 16px; }
 
-    /* Top Header */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -78,7 +77,6 @@
 
     .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 9px 14px;
@@ -118,7 +116,6 @@
 
     main { flex: 1; padding: 24px 0 40px; }
 
-    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -132,7 +129,6 @@
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
 
-    /* Form Controls */
     .form-group { margin-bottom: 14px; }
     .form-label {
       display: block;
@@ -157,7 +153,6 @@
     .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.14); }
     .uppercase { text-transform: uppercase; }
 
-    /* Clean Front Page Login Card */
     .front-login-container {
       max-width: 460px;
       margin: 24px auto;
@@ -211,7 +206,6 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.15);
     }
 
-    /* Dashboard Layouts */
     .stack { display: flex; flex-direction: column; gap: 20px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (min-width: 900px) { .kpi-grid { grid-template-columns: repeat(6, 1fr); } }
@@ -227,7 +221,6 @@
     .kpi-val { font-size: 23px; font-weight: 800; margin-top: 4px; }
     .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-    /* Salary Statement Card */
     .salary-header {
       background: linear-gradient(90deg, #0f172a, #1e3a8a);
       color: #fff;
@@ -256,7 +249,6 @@
     }
     .list-row:last-child { border-bottom: none; }
 
-    /* Badges */
     .badge {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 700;
@@ -267,7 +259,6 @@
     .badge-cyan { background: var(--cyan-soft); color: var(--cyan); border: 1px solid #a5f3fc; }
     .badge-indigo { background: var(--primary-soft); color: var(--primary); border: 1px solid #bfdbfe; }
 
-    /* Tables */
     .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
     th {
@@ -288,7 +279,6 @@
     @media (min-width: 900px) { .admin-grid { grid-template-columns: 1fr 1fr; } }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 50;
       background: rgba(15, 23, 42, 0.75);
@@ -317,7 +307,6 @@
       border: 2px solid #22d3ee; background: rgba(34, 211, 238, 0.14); color: #67e8f9;
     }
 
-    /* Toast */
     #toast-container {
       position: fixed; top: 16px; right: 16px; z-index: 99;
       display: flex; flex-direction: column; gap: 8px; max-width: 340px; width: calc(100% - 32px);
@@ -334,7 +323,6 @@
     .toast-error { background: #e11d48; }
     .toast-info { background: #1e293b; }
 
-    /* Print Sheet */
     .a4-sheet {
       background: #fff; color: #0f172a;
       max-width: 210mm; margin: 0 auto; padding: 24px;
@@ -359,8 +347,10 @@
       background: var(--surface);
       border-top: 1px solid var(--border);
       padding: 14px 0;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
+      display: block !important;
+      visibility: visible !important;
     }
   </style>
 </head>
@@ -384,7 +374,6 @@
           <span id="lang-btn-text">বাংলা</span>
         </button>
 
-        <!-- Admin-Only Controls in Header -->
         <button type="button" id="hdr-sync-btn" class="btn btn-outline btn-sm hidden" onclick="syncFromCloud(true)">
           ↻ Sync
         </button>
@@ -402,7 +391,7 @@
 
   <main class="container">
 
-    <!-- ==================== 1. CLEAN FRONT PAGE ==================== -->
+    <!-- ==================== 1. FRONT PAGE LOGIN ==================== -->
     <section id="view-login" class="card front-login-container">
       <div class="school-hero-banner">
         <div class="school-emblem">🎓</div>
@@ -424,7 +413,7 @@
         <form id="form-user-login" onsubmit="submitUserLogin(event)">
           <div class="form-group">
             <label class="form-label" data-i18n="userIdLabel">User ID Number (আইডি নম্বর)</label>
-            <input type="text" id="user-login-id" class="form-control uppercase" required autocomplete="username" placeholder="Enter your ID No." />
+            <input type="text" id="user-login-id" class="form-control uppercase" required autocomplete="username" placeholder="e.g. TCH001" />
           </div>
           <div class="form-group">
             <label class="form-label" data-i18n="passLabel">Password (পাসওয়ার্ড)</label>
@@ -442,7 +431,7 @@
         <form id="form-admin-login" class="hidden" onsubmit="submitAdminLogin(event)">
           <div class="form-group">
             <label class="form-label" data-i18n="adminIdLabel">Admin ID (অ্যাডমিন আইডি)</label>
-            <input type="text" id="admin-login-id" class="form-control uppercase" required autocomplete="username" placeholder="Enter Admin ID" />
+            <input type="text" id="admin-login-id" class="form-control uppercase" required autocomplete="username" placeholder="e.g. ADMIN01" />
           </div>
           <div class="form-group">
             <label class="form-label" data-i18n="adminPassLabel">Admin Password (অ্যাডমিন পাসওয়ার্ড)</label>
@@ -457,18 +446,17 @@
 
     <!-- ==================== 2. USER PERSONAL DASHBOARD ==================== -->
     <section id="view-user" class="stack hidden">
-
       <div class="card card-body" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
         <div style="display: flex; align-items: center; gap: 14px;">
           <div id="u-avatar" style="width: 52px; height: 52px; border-radius: 14px; background: var(--primary); color: #fff; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center;">
-            RA
+            MH
           </div>
           <div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <h2 id="u-name" style="font-size: 19px; font-weight: 800;">Rahim Ahmed</h2>
-              <span id="u-id" class="badge badge-indigo">EMP-101</span>
+              <h2 id="u-name" style="font-size: 19px; font-weight: 800;">Mahmudul Hasan</h2>
+              <span id="u-id" class="badge badge-indigo">TCH001</span>
             </div>
-            <div id="u-dept" style="font-size: 13px; color: var(--text-muted);">IT & Operations</div>
+            <div id="u-dept" style="font-size: 13px; color: var(--text-muted);">Staff</div>
             <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
               <span data-i18n="shiftLabel">Shift Start:</span> <strong id="u-shift" style="color: var(--text);">09:00 AM (+15m grace)</strong>
             </div>
@@ -476,143 +464,4 @@
         </div>
 
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
-          <input type="month" id="user-month" class="form-control" style="width: auto; padding: 7px 10px; font-size: 13px; font-weight: 700;" onchange="renderUserDashboard()" />
-          <button type="button" class="btn btn-amber-soft btn-sm" onclick="openChangePasswordModal()" data-i18n="changePassBtn">
-            🔑 Change Password
-          </button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="exportUserCSV()">CSV</button>
-          <button type="button" class="btn btn-dark btn-sm" onclick="openUserPrintModal()" data-i18n="printReportBtn">
-            🖨️ Print Monthly Report
-          </button>
-        </div>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-box">
-          <div class="kpi-label" data-i18n="kpiWork">Working Days</div>
-          <div id="kpi-work" class="kpi-val">0</div>
-          <div class="kpi-sub" data-i18n="kpiWorkSub">Scheduled days</div>
-        </div>
-        <div class="kpi-box" style="border-color: var(--emerald-border);">
-          <div class="kpi-label" style="color: var(--emerald);" data-i18n="kpiPresent">Present</div>
-          <div id="kpi-present" class="kpi-val" style="color: var(--emerald);">0</div>
-          <div id="kpi-rate" class="kpi-sub" style="color: var(--emerald); font-weight: 700;">0% Rate</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-label" data-i18n="kpiOnTime">On-Time</div>
-          <div id="kpi-ontime" class="kpi-val">0</div>
-          <div class="kpi-sub" data-i18n="kpiOnTimeSub">Punctual days</div>
-        </div>
-        <div class="kpi-box" style="border-color: var(--rose-border);">
-          <div class="kpi-label" style="color: var(--rose);" data-i18n="kpiAbsent">Absent</div>
-          <div id="kpi-absent" class="kpi-val" style="color: var(--rose);">0</div>
-          <div id="kpi-absentSub" class="kpi-sub">Missed days</div>
-        </div>
-        <div class="kpi-box" style="border-color: var(--amber-border);">
-          <div class="kpi-label" style="color: var(--amber);" data-i18n="kpiLate">Late Days</div>
-          <div id="kpi-late" class="kpi-val" style="color: var(--amber);">0</div>
-          <div class="kpi-sub" data-i18n="kpiLateSub">After grace period</div>
-        </div>
-        <div class="kpi-box" style="border-color: #bfdbfe;">
-          <div class="kpi-label" style="color: var(--primary);" data-i18n="kpiLateMins">Total Late Time</div>
-          <div id="kpi-latemins" class="kpi-val" style="color: var(--primary);">0m</div>
-          <div class="kpi-sub" data-i18n="kpiLateMinsSub">Cumulative minutes</div>
-        </div>
-      </div>
-
-      <div class="card" style="overflow: hidden;">
-        <div class="salary-header">
-          <div style="font-weight: 800; font-size: 14.5px;" data-i18n="salTitle">
-            💰 My Monthly Salary & Late Deduction Statement
-          </div>
-          <span id="sal-rule-tag" class="badge badge-amber">Rule: 3 Late Days = 1 Day Salary Cut</span>
-        </div>
-        <div class="salary-grid">
-          <div class="sal-item">
-            <div class="kpi-label" data-i18n="salBase">Base Salary</div>
-            <div id="sal-base" class="kpi-val" style="font-size: 20px;">৳0</div>
-            <div id="sal-perday" class="kpi-sub">Per Day: ৳0</div>
-          </div>
-          <div class="sal-item warn">
-            <div class="kpi-label" style="color: var(--amber);" data-i18n="salPenaltyDays">Late Penalty</div>
-            <div id="sal-pendays" class="kpi-val" style="font-size: 20px; color: var(--amber);">0 Day Cut</div>
-            <div id="sal-progress" class="kpi-sub" style="color: #92400e;">0/3 Lates</div>
-          </div>
-          <div class="sal-item warn">
-            <div class="kpi-label" style="color: var(--amber);" data-i18n="salLateCut">Late Deduction</div>
-            <div id="sal-latecut" class="kpi-val" style="font-size: 20px; color: var(--amber);">-৳0</div>
-            <div class="kpi-sub" data-i18n="salLateCutSub">Cut for late arrivals</div>
-          </div>
-          <div class="sal-item danger">
-            <div class="kpi-label" style="color: var(--rose);" data-i18n="salAbsCut">Absent Deduction</div>
-            <div id="sal-abscut" class="kpi-val" style="font-size: 20px; color: var(--rose);">-৳0</div>
-            <div id="sal-abssub" class="kpi-sub">0 Absent days</div>
-          </div>
-          <div class="sal-item">
-            <div class="kpi-label" data-i18n="salTotCut">Total Deducted</div>
-            <div id="sal-totcut" class="kpi-val" style="font-size: 20px; color: var(--rose);">-৳0</div>
-            <div class="kpi-sub" data-i18n="salTotCutSub">Late + Absent cut</div>
-          </div>
-          <div class="sal-item net">
-            <div class="kpi-label" style="color: var(--emerald);" data-i18n="salNet">Net Payable</div>
-            <div id="sal-net" class="kpi-val" style="font-size: 21px; color: var(--emerald);">৳0</div>
-            <div class="kpi-sub" style="color: var(--emerald); font-weight: 700;" data-i18n="salNetSub">Final payable salary</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="two-col">
-        <div class="card" style="border-color: var(--amber-border);">
-          <div class="card-header" style="background: var(--amber-soft);">
-            <strong style="font-size: 13.5px;" data-i18n="lateDatesTitle">⏰ My Late Arrival Dates</strong>
-            <span id="late-pill" class="badge badge-amber">0 Days</span>
-          </div>
-          <div id="late-list" class="scroll-list"></div>
-        </div>
-
-        <div class="card" style="border-color: var(--rose-border);">
-          <div class="card-header" style="background: var(--rose-soft);">
-            <strong style="font-size: 13.5px;" data-i18n="absentDatesTitle">📅 My Absent Dates</strong>
-            <span id="absent-pill" class="badge badge-rose">0 Days</span>
-          </div>
-          <div id="absent-list" class="scroll-list"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <strong style="font-size: 15px;" data-i18n="dailyTableTitle">My Daily Attendance Log</strong>
-            <div style="font-size: 12px; color: var(--text-muted);">Face Unlock, Fingerprint & RFID Card scan records</div>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <input type="text" id="filter-date" class="form-control" style="width: 165px; padding: 6px 10px; font-size: 12.5px;" placeholder="Filter date (YYYY-MM-DD)" oninput="renderUserDashboard()" />
-            <select id="filter-status" class="form-control" style="width: 145px; padding: 6px 10px; font-size: 12.5px; font-weight: 700;" onchange="renderUserDashboard()">
-              <option value="ALL">All Status</option>
-              <option value="ON_TIME">On-Time</option>
-              <option value="LATE">Late</option>
-              <option value="ABSENT">Absent</option>
-            </select>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Date & Day</th>
-                <th>Punch Time</th>
-                <th>Device Method</th>
-                <th>Status</th>
-                <th>Late Duration</th>
-              </tr>
-            </thead>
-            <tbody id="user-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. ADMIN CONTROL DASHBOARD ==================== -->
-    <section id="view-admin" class="stack hidden">
-
-      <div class="card card-body" style="background: #0f172a; color: #fff; display:
+          <input type="month" id="user-month" class="form-control" style="width: auto; padding: 7px 10px; font-size: 1
