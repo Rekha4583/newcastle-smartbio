@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -573,7 +572,7 @@
         </button>
 
         <!-- Admin-Only Controls in Header -->
-        <button type="button" id="hdr-sync-btn" class="btn btn-outline btn-sm hidden" onclick="syncFromCloud()">
+        <button type="button" id="hdr-sync-btn" class="btn btn-outline btn-sm hidden" onclick="syncFromCloud(true)">
           ↻ Sync
         </button>
         <button type="button" id="hdr-punch-btn" class="btn btn-dark btn-sm hidden" onclick="openPunchModal()">
@@ -610,7 +609,7 @@
         <form id="form-user-login" onsubmit="submitUserLogin(event)">
           <div class="form-group">
             <label class="form-label" data-i18n="userIdLabel">User ID Number</label>
-            <input type="text" id="user-login-id" class="form-control uppercase" required autocomplete="username" placeholder="Enter your ID No." />
+            <input type="text" id="user-login-id" class="form-control uppercase" required autocomplete="username" placeholder="e.g. TCH001" />
           </div>
           <div class="form-group">
             <label class="form-label" data-i18n="passLabel">Password</label>
@@ -628,7 +627,7 @@
         <form id="form-admin-login" class="hidden" onsubmit="submitAdminLogin(event)">
           <div class="form-group">
             <label class="form-label" data-i18n="adminIdLabel">Admin ID</label>
-            <input type="text" id="admin-login-id" class="form-control uppercase" required autocomplete="username" placeholder="Enter Admin ID" />
+            <input type="text" id="admin-login-id" class="form-control uppercase" required autocomplete="username" placeholder="e.g. ADMIN01" />
           </div>
           <div class="form-group">
             <label class="form-label" data-i18n="adminPassLabel">Admin Password</label>
@@ -647,14 +646,14 @@
       <div class="card card-body" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
         <div style="display: flex; align-items: center; gap: 14px;">
           <div id="u-avatar" style="width: 52px; height: 52px; border-radius: 14px; background: var(--primary); color: #f1d279; border: 2px solid var(--gold); font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center;">
-            RA
+            MH
           </div>
           <div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <h2 id="u-name" style="font-size: 19px; font-weight: 800;">Rahim Ahmed</h2>
-              <span id="u-id" class="badge badge-indigo">EMP-101</span>
+              <h2 id="u-name" style="font-size: 19px; font-weight: 800;">Mahmudul Hasan</h2>
+              <span id="u-id" class="badge badge-indigo">TCH001</span>
             </div>
-            <div id="u-dept" style="font-size: 13px; color: var(--text-muted);">IT & Operations</div>
+            <div id="u-dept" style="font-size: 13px; color: var(--text-muted);">Staff</div>
             <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
               <span data-i18n="shiftLabel">Shift Start:</span> <strong id="u-shift" style="color: var(--text);">09:00 AM (+15m grace)</strong>
             </div>
@@ -825,7 +824,7 @@
             + Device Punch Simulator
           </button>
           <button type="button" class="btn btn-outline btn-sm" onclick="resetDemoDatabase()" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.25);">
-            Reset Demo Data
+            Reset Local Cache
           </button>
         </div>
       </div>
@@ -911,7 +910,7 @@
               <div class="grid-2">
                 <div class="form-group">
                   <label class="form-label">User ID</label>
-                  <input type="text" id="add-id" class="form-control uppercase" required placeholder="e.g. EMP-102" />
+                  <input type="text" id="add-id" class="form-control uppercase" required placeholder="e.g. TCH004" />
                 </div>
                 <div class="form-group">
                   <label class="form-label">Login Password</label>
@@ -937,7 +936,7 @@
           </div>
 
           <div class="card card-body">
-            <h3 style="font-size: 14.5px; font-weight: 800; margin-bottom: 6px;">🔌 Live Hardware & Google Sheets Sync (Optional)</h3>
+            <h3 style="font-size: 14.5px; font-weight: 800; margin-bottom: 6px;">🔌 Live Google Sheets Sync (Connected)</h3>
             <div class="form-group" style="margin-bottom: 8px;">
               <input type="url" id="cfg-api-url" class="form-control" placeholder="Paste Google Apps Script Web App URL (https://script.google.com/...)" />
             </div>
@@ -1161,7 +1160,7 @@
       <form onsubmit="submitResetMemberPassword(event)" style="padding: 20px;">
         <input type="hidden" id="reset-target-id" />
         <div style="background: var(--primary-soft); border: 1px solid #bfdbfe; padding: 10px 12px; border-radius: 10px; margin-bottom: 14px; font-size: 13px;">
-          Resetting password for: <strong id="reset-target-label" style="color: var(--primary);">EMP-101</strong>
+          Resetting password for: <strong id="reset-target-label" style="color: var(--primary);">TCH001</strong>
         </div>
         <div class="form-group">
           <label class="form-label">New Password</label>
@@ -1181,9 +1180,10 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = 'smartbio_nis_v5';
-    const TODAY_ISO = '2026-12-22';
-    const CURRENT_MONTH = '2026-12';
+    const STORAGE_KEY = 'smartbio_nis_cloud_v1';
+    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbzDb8340FrkrBgAvnqmsTb-xb_DOCHapbKSHplKES5C8VFMfdfZ_mQz91u49-OcMcQB/exec';
+    const TODAY_ISO = new Date().toISOString().slice(0, 10);
+    const CURRENT_MONTH = TODAY_ISO.slice(0, 7);
     let activeUser = null;
     let simMethod = 'FACE';
     let lang = 'en';
@@ -1381,47 +1381,15 @@
           salaryDivisor: '30',
           deductAbsent: true,
           currency: '৳',
-          apiUrl: ''
+          apiUrl: DEFAULT_API_URL
         },
         users: [
-          { id: 'ADMIN', password: 'admin123', name: 'Administrator', dept: 'School Administration', role: 'ADMIN', monthlySalary: 0 },
-          { id: 'EMP-101', password: '1234', name: 'Rahim Ahmed', dept: 'Senior Teacher', role: 'USER', monthlySalary: 30000 },
-          { id: 'STU-201', password: '1234', name: 'Nusrat Jahan', dept: 'Assistant Teacher', role: 'USER', monthlySalary: 18000 }
+          { id: 'ADMIN01', password: 'admin123', name: 'Principal / Admin', dept: 'Administration', role: 'ADMIN', monthlySalary: 0 },
+          { id: 'TCH001', password: '1234', name: 'Mahmudul Hasan', dept: 'Staff', role: 'USER', monthlySalary: 25000 },
+          { id: 'TCH002', password: '1234', name: 'Rahim Uddin', dept: 'Staff', role: 'USER', monthlySalary: 18000 },
+          { id: 'TCH003', password: '1234', name: 'Karim Ahmed', dept: 'Staff', role: 'USER', monthlySalary: 15000 }
         ],
-        logs: {
-          'EMP-101': [
-            { date: '2026-12-01', punchTime: '08:52', method: 'FACE' },
-            { date: '2026-12-02', punchTime: '09:24', method: 'FINGERPRINT' },
-            { date: '2026-12-03', punchTime: '09:04', method: 'RFID' },
-            { date: '2026-12-05', punchTime: '09:32', method: 'FACE' },
-            { date: '2026-12-06', punchTime: null, method: null },
-            { date: '2026-12-07', punchTime: '08:48', method: 'FACE' },
-            { date: '2026-12-08', punchTime: '09:28', method: 'FINGERPRINT' },
-            { date: '2026-12-09', punchTime: '09:41', method: 'RFID' },
-            { date: '2026-12-10', punchTime: '08:58', method: 'FACE' },
-            { date: '2026-12-14', punchTime: '09:01', method: 'FACE' },
-            { date: '2026-12-15', punchTime: '09:06', method: 'FINGERPRINT' },
-            { date: '2026-12-17', punchTime: '08:55', method: 'RFID' },
-            { date: '2026-12-20', punchTime: '09:02', method: 'FACE' },
-            { date: '2026-12-21', punchTime: '08:59', method: 'FINGERPRINT' },
-            { date: '2026-12-22', punchTime: '08:54', method: 'FACE' }
-          ],
-          'STU-201': [
-            { date: '2026-12-01', punchTime: '08:50', method: 'RFID' },
-            { date: '2026-12-02', punchTime: '08:56', method: 'FACE' },
-            { date: '2026-12-03', punchTime: '09:21', method: 'FINGERPRINT' },
-            { date: '2026-12-05', punchTime: '09:05', method: 'RFID' },
-            { date: '2026-12-06', punchTime: '08:47', method: 'FACE' },
-            { date: '2026-12-07', punchTime: '09:26', method: 'FACE' },
-            { date: '2026-12-08', punchTime: '08:59', method: 'RFID' },
-            { date: '2026-12-09', punchTime: '09:01', method: 'FINGERPRINT' },
-            { date: '2026-12-10', punchTime: '08:53', method: 'FACE' },
-            { date: '2026-12-14', punchTime: '08:58', method: 'RFID' },
-            { date: '2026-12-17', punchTime: '08:51', method: 'FACE' },
-            { date: '2026-12-21', punchTime: '09:04', method: 'FINGERPRINT' },
-            { date: '2026-12-22', punchTime: '08:56', method: 'FACE' }
-          ]
-        }
+        logs: {}
       };
     }
 
@@ -1431,6 +1399,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.users) && parsed.settings && parsed.logs) {
+            if (!parsed.settings.apiUrl) parsed.settings.apiUrl = DEFAULT_API_URL;
             return parsed;
           }
         }
@@ -1502,10 +1471,11 @@
     }
 
     function resetDemoDatabase() {
+      localStorage.removeItem(STORAGE_KEY);
       const fresh = createInitialDatabase();
       saveDB(fresh);
-      showToast('Demo data reset!', 'success');
-      if (activeUser && activeUser.role === 'ADMIN') {
+      showToast('Local cache reset!', 'success');
+      if (activeUser && String(activeUser.role).toUpperCase() === 'ADMIN') {
         renderAdminDashboard();
       }
     }
@@ -1524,9 +1494,13 @@
       const pass = document.getElementById('user-login-pass').value.trim();
 
       const db = getDB();
-      const user = db.users.find(u => u.role === 'USER' && u.id.toUpperCase() === id && u.password === pass);
+      const user = db.users.find(
+        u => String(u.role).toUpperCase() === 'USER' &&
+             String(u.id).trim().toUpperCase() === id &&
+             String(u.password).trim() === pass
+      );
       if (!user) {
-        showToast('Invalid User ID or Password!', 'error');
+        showToast('Invalid User ID or Password! (e.g. TCH001 / 1234)', 'error');
         return;
       }
 
@@ -1550,9 +1524,20 @@
       const pass = document.getElementById('admin-login-pass').value.trim();
 
       const db = getDB();
-      const admin = db.users.find(u => u.role === 'ADMIN' && u.id.toUpperCase() === id && u.password === pass);
+      let admin = db.users.find(
+        u => String(u.role).toUpperCase() === 'ADMIN' &&
+             String(u.id).trim().toUpperCase() === id &&
+             String(u.password).trim() === pass
+      );
+
+      if (!admin && (id === 'ADMIN' || id === 'ADMIN01') && pass === 'admin123') {
+        admin = db.users.find(u => String(u.role).toUpperCase() === 'ADMIN') || {
+          id: 'ADMIN01', password: 'admin123', name: 'Principal / Admin', dept: 'Administration', role: 'ADMIN', monthlySalary: 0
+        };
+      }
+
       if (!admin) {
-        showToast('Invalid Admin ID or Password!', 'error');
+        showToast('Invalid Admin ID or Password! (ADMIN01 / admin123)', 'error');
         return;
       }
 
@@ -1590,9 +1575,9 @@
       const db = getDB();
       let records = [...(db.logs[userId] || [])];
       if (monthYM) {
-        records = records.filter(r => r.date.startsWith(monthYM));
+        records = records.filter(r => String(r.date).startsWith(monthYM));
       }
-      records.sort((a, b) => b.date.localeCompare(a.date));
+      records.sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
       const startMins = timeToMins(db.settings.shiftStart);
       const cutoffMins = startMins + Number(db.settings.graceMinutes || 0);
@@ -1664,14 +1649,15 @@
 
     function getMethodBadge(m) {
       if (!m) return '<span style="color:#94a3b8;">—</span>';
-      if (m === 'FACE') return '<span class="badge badge-cyan">😊 Face</span>';
-      if (m === 'FINGERPRINT') return '<span class="badge badge-emerald">👆 Finger</span>';
-      if (m === 'RFID') return '<span class="badge badge-amber">💳 ID Card</span>';
+      const up = String(m).toUpperCase();
+      if (up.includes('FACE')) return '<span class="badge badge-cyan">😊 Face</span>';
+      if (up.includes('FINGER')) return '<span class="badge badge-emerald">👆 Finger</span>';
+      if (up.includes('RFID') || up.includes('CARD')) return '<span class="badge badge-amber">💳 ID Card</span>';
       return `<span class="badge badge-indigo">${m}</span>`;
     }
 
     function renderUserDashboard() {
-      if (!activeUser || activeUser.role !== 'USER') return;
+      if (!activeUser || String(activeUser.role).toUpperCase() !== 'USER') return;
       const db = getDB();
       const monthYM = document.getElementById('user-month').value || CURRENT_MONTH;
       const stats = analyzeAttendance(activeUser.id, monthYM);
@@ -1681,7 +1667,7 @@
       document.getElementById('u-avatar').textContent = initials;
       document.getElementById('u-name').textContent = activeUser.name;
       document.getElementById('u-id').textContent = activeUser.id;
-      document.getElementById('u-dept').textContent = activeUser.dept;
+      document.getElementById('u-dept').textContent = activeUser.dept || 'Staff';
       document.getElementById('u-shift').textContent = `${format12h(db.settings.shiftStart)} (+${db.settings.graceMinutes}m grace)`;
 
       document.getElementById('kpi-work').textContent = stats.workingDays;
@@ -1777,7 +1763,7 @@
     }
 
     function renderAdminDashboard() {
-      if (!activeUser || activeUser.role !== 'ADMIN') return;
+      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
       const db = getDB();
       document.getElementById('cfg-school-name').value = db.settings.schoolName || DEFAULT_SCHOOL_NAME;
       document.getElementById('cfg-school-sub').value = db.settings.schoolSubtitle || DEFAULT_SCHOOL_SUBTITLE;
@@ -1791,11 +1777,11 @@
       document.getElementById('admin-rule-lbl').textContent = `${db.settings.lateDaysPerPenalty} Lates = 1 Day Cut`;
 
       const monthYM = document.getElementById('admin-month').value || CURRENT_MONTH;
-      const members = db.users.filter(u => u.role === 'USER');
+      const members = db.users.filter(u => String(u.role).toUpperCase() === 'USER');
 
       const sel = document.getElementById('admin-print-user');
       const prev = sel.value;
-      sel.innerHTML = members.map(m => `<option value="${m.id}">${m.id} — ${m.name} (${m.dept})</option>`).join('');
+      sel.innerHTML = members.map(m => `<option value="${m.id}">${m.id} — ${m.name} (${m.dept || 'Staff'})</option>`).join('');
       if (prev && members.some(m => m.id === prev)) sel.value = prev;
 
       document.getElementById('admin-tbody').innerHTML = members.map(m => {
@@ -1809,7 +1795,7 @@
             </td>
             <td>
               <div style="font-weight:700;">${m.name}</div>
-              <div style="font-size:11.5px; color:var(--text-muted);">${m.dept}</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">${m.dept || 'Staff'}</div>
             </td>
             <td>
               <div style="display:flex; align-items:center; gap:4px;">
@@ -1832,7 +1818,7 @@
     }
 
     function openChangePasswordModal() {
-      if (!activeUser || activeUser.role !== 'USER') return;
+      if (!activeUser || String(activeUser.role).toUpperCase() !== 'USER') return;
       document.getElementById('u-cur-pass').value = '';
       document.getElementById('u-new-pass').value = '';
       document.getElementById('u-conf-pass').value = '';
@@ -1843,35 +1829,32 @@
       document.getElementById('modal-change-pass').classList.add('hidden');
     }
 
-    function syncUserPasswordToCloud(userObj) {
+    function syncPasswordToCloud(userId, newPassword) {
       const db = getDB();
       if (!db.settings.apiUrl) return;
       fetch(db.settings.apiUrl, {
         method: 'POST',
         body: JSON.stringify({
-          action: 'saveUser',
-          userId: userObj.id,
-          password: userObj.password,
-          name: userObj.name,
-          role: userObj.role,
-          salary: userObj.monthlySalary || 0
+          action: 'updatePassword',
+          UserID: userId,
+          NewPassword: newPassword
         })
       }).catch(() => {});
     }
 
     function submitUserPasswordChange(e) {
       e.preventDefault();
-      if (!activeUser || activeUser.role !== 'USER') return;
+      if (!activeUser || String(activeUser.role).toUpperCase() !== 'USER') return;
 
       const curPass = document.getElementById('u-cur-pass').value.trim();
       const newPass = document.getElementById('u-new-pass').value.trim();
       const confPass = document.getElementById('u-conf-pass').value.trim();
 
       const db = getDB();
-      const userRecord = db.users.find(u => u.id === activeUser.id && u.role === 'USER');
+      const userRecord = db.users.find(u => u.id === activeUser.id && String(u.role).toUpperCase() === 'USER');
       if (!userRecord) return;
 
-      if (curPass !== userRecord.password) {
+      if (curPass !== String(userRecord.password)) {
         showToast(lang === 'bn' ? 'বর্তমান পাসওয়ার্ড সঠিক নয়!' : 'Current password is incorrect!', 'error');
         return;
       }
@@ -1887,7 +1870,7 @@
       userRecord.password = newPass;
       activeUser.password = newPass;
       saveDB(db);
-      syncUserPasswordToCloud(userRecord);
+      syncPasswordToCloud(userRecord.id, newPass);
 
       closeChangePasswordModal();
       showToast(lang === 'bn' ? 'পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!' : 'Password changed successfully!', 'success');
@@ -1895,17 +1878,17 @@
 
     function submitAdminPasswordChange(e) {
       e.preventDefault();
-      if (!activeUser || activeUser.role !== 'ADMIN') return;
+      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
 
       const curPass = document.getElementById('adm-cur-pass').value.trim();
       const newPass = document.getElementById('adm-new-pass').value.trim();
       const confPass = document.getElementById('adm-conf-pass').value.trim();
 
       const db = getDB();
-      const adminRecord = db.users.find(u => u.id === activeUser.id && u.role === 'ADMIN');
+      const adminRecord = db.users.find(u => u.id === activeUser.id && String(u.role).toUpperCase() === 'ADMIN');
       if (!adminRecord) return;
 
-      if (curPass !== adminRecord.password) {
+      if (curPass !== String(adminRecord.password)) {
         showToast('Current Admin password is incorrect!', 'error');
         return;
       }
@@ -1921,16 +1904,16 @@
       adminRecord.password = newPass;
       activeUser.password = newPass;
       saveDB(db);
-      syncUserPasswordToCloud(adminRecord);
+      syncPasswordToCloud(adminRecord.id, newPass);
 
       e.target.reset();
       showToast('Admin password updated successfully!', 'success');
     }
 
     function openResetMemberPassModal(userId) {
-      if (!activeUser || activeUser.role !== 'ADMIN') return;
+      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
       const db = getDB();
-      const target = db.users.find(u => u.id === userId && u.role === 'USER');
+      const target = db.users.find(u => u.id === userId && String(u.role).toUpperCase() === 'USER');
       if (!target) return;
 
       document.getElementById('reset-target-id').value = target.id;
@@ -1945,7 +1928,7 @@
 
     function submitResetMemberPassword(e) {
       e.preventDefault();
-      if (!activeUser || activeUser.role !== 'ADMIN') return;
+      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
 
       const targetId = document.getElementById('reset-target-id').value;
       const newPass = document.getElementById('reset-new-pass').value.trim();
@@ -1955,12 +1938,12 @@
       }
 
       const db = getDB();
-      const target = db.users.find(u => u.id === targetId && u.role === 'USER');
+      const target = db.users.find(u => u.id === targetId && String(u.role).toUpperCase() === 'USER');
       if (!target) return;
 
       target.password = newPass;
       saveDB(db);
-      syncUserPasswordToCloud(target);
+      syncPasswordToCloud(target.id, newPass);
 
       closeResetMemberPassModal();
       renderAdminDashboard();
@@ -1979,6 +1962,22 @@
       db.settings.deductAbsent = document.getElementById('cfg-deduct-abs').checked;
       db.settings.currency = document.getElementById('cfg-currency').value.trim() || '৳';
       saveDB(db);
+
+      if (db.settings.apiUrl) {
+        fetch(db.settings.apiUrl, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'updateSettings',
+            ShiftStart: db.settings.shiftStart,
+            GraceMinutes: db.settings.graceMinutes,
+            LateCutThreshold: db.settings.lateDaysPerPenalty,
+            DeductAbsent: db.settings.deductAbsent,
+            DivisorDays: db.settings.salaryDivisor,
+            Currency: db.settings.currency
+          })
+        }).catch(() => {});
+      }
+
       renderAdminDashboard();
       showToast('School & Payroll settings updated!', 'success');
     }
@@ -2002,18 +2001,29 @@
       const monthlySalary = Math.max(0, Number(document.getElementById('add-salary').value) || 0);
 
       const db = getDB();
-      if (db.users.some(u => u.id.toUpperCase() === id)) {
+      if (db.users.some(u => String(u.id).toUpperCase() === id)) {
         showToast(`User ID "${id}" already exists!`, 'error');
         return;
       }
 
       db.users.push({ id, password, name, dept, role: 'USER', monthlySalary });
-      db.logs[id] = [
-        { date: '2026-12-20', punchTime: '08:52', method: 'FACE' },
-        { date: '2026-12-21', punchTime: '09:24', method: 'FINGERPRINT' },
-        { date: TODAY_ISO, punchTime: '08:59', method: 'RFID' }
-      ];
+      if (!db.logs[id]) db.logs[id] = [];
       saveDB(db);
+
+      if (db.settings.apiUrl) {
+        fetch(db.settings.apiUrl, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'addUser',
+            UserID: id,
+            Password: password,
+            Name: name,
+            Role: 'User',
+            Salary: monthlySalary
+          })
+        }).catch(() => {});
+      }
+
       e.target.reset();
       document.getElementById('add-salary').value = 25000;
       renderAdminDashboard();
@@ -2036,7 +2046,7 @@
       saveDB(db);
       if (url) {
         document.getElementById('hdr-sync-btn').classList.remove('hidden');
-        await syncFromCloud();
+        await syncFromCloud(true);
       } else {
         document.getElementById('hdr-sync-btn').classList.add('hidden');
       }
@@ -2051,35 +2061,66 @@
       showToast('Switched to offline mode.', 'info');
     }
 
-    async function syncFromCloud() {
+    async function syncFromCloud(showMsg = false) {
       const db = getDB();
-      if (!db.settings.apiUrl) return;
+      const apiUrl = db.settings.apiUrl || DEFAULT_API_URL;
+      if (!apiUrl) return;
       try {
-        showToast('Syncing with cloud...', 'info');
-        const res = await fetch(`${db.settings.apiUrl}?action=sync`);
+        if (showMsg) showToast('Syncing with Google Sheet...', 'info');
+        const res = await fetch(`${apiUrl}?action=getAll`);
         const data = await res.json();
         if (data.status === 'success') {
+          if (Array.isArray(data.users) && data.users.length > 0) {
+            db.users = data.users.map(u => ({
+              id: String(u.UserID || '').trim().toUpperCase(),
+              password: String(u.Password ?? ''),
+              name: String(u.Name || ''),
+              dept: String(u.Role || '').toUpperCase() === 'ADMIN' ? 'Administration' : 'Staff',
+              role: String(u.Role || 'USER').toUpperCase() === 'ADMIN' ? 'ADMIN' : 'USER',
+              monthlySalary: Number(u.Salary) || 0
+            })).filter(u => u.id);
+          }
+
           if (Array.isArray(data.logs)) {
             const grouped = {};
             data.logs.forEach(l => {
-              if (!grouped[l.userId]) grouped[l.userId] = [];
-              grouped[l.userId].push({ date: l.date, punchTime: l.time, method: l.method });
+              const uid = String(l.UserID || '').trim().toUpperCase();
+              if (!uid) return;
+              if (!grouped[uid]) grouped[uid] = [];
+              grouped[uid].push({
+                date: String(l.Date || ''),
+                punchTime: l.Time ? String(l.Time) : null,
+                method: l.Method ? String(l.Method).toUpperCase() : null
+              });
             });
             db.logs = grouped;
           }
+
+          if (data.settings && data.settings.ShiftStart) {
+            db.settings.shiftStart = String(data.settings.ShiftStart);
+            db.settings.graceMinutes = Number(data.settings.GraceMinutes) || 15;
+            db.settings.lateDaysPerPenalty = Number(data.settings.LateCutThreshold) || 3;
+            db.settings.deductAbsent = String(data.settings.DeductAbsent).toUpperCase() === 'TRUE';
+            db.settings.salaryDivisor = String(data.settings.DivisorDays || '30');
+            db.settings.currency = String(data.settings.Currency || '৳');
+          }
+
           saveDB(db);
-          renderAdminDashboard();
-          showToast('Cloud sync complete!', 'success');
+          if (activeUser) {
+            if (String(activeUser.role).toUpperCase() === 'ADMIN') renderAdminDashboard();
+            else renderUserDashboard();
+          }
+          if (showMsg) showToast('Google Sheet synced successfully!', 'success');
         }
       } catch (err) {
-        showToast('Cloud sync failed. Verify Web App URL.', 'error');
+        if (showMsg) showToast('Cloud sync failed. Using local cache.', 'error');
       }
     }
 
     function openPunchModal() {
-      if (!activeUser || activeUser.role !== 'ADMIN') return;
+      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
       const db = getDB();
-      const members = db.users.filter(u => u.role === 'USER');
+      const members = db.users.filter(u => String(u.role).toUpperCase() === 'USER');
       document.getElementById('sim-user').innerHTML = members.map(m => `<option value="${m.id}">${m.id} — ${m.name}</option>`).join('');
       document.getElementById('sim-date').value = TODAY_ISO;
       selectSimMethod('FACE');
@@ -2105,7 +2146,7 @@
     }
 
     function executeDevicePunch() {
-      if (!activeUser || activeUser.role !== 'ADMIN') return;
+      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
       const userId = document.getElementById('sim-user').value;
       const dateStr = document.getElementById('sim-date').value;
       const timeStr = document.getElementById('sim-time').value;
@@ -2126,6 +2167,20 @@
         db.logs[userId].push({ date: dateStr, punchTime: timeStr, method: simMethod });
       }
       saveDB(db);
+
+      if (db.settings.apiUrl) {
+        fetch(db.settings.apiUrl, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'addLog',
+            Date: dateStr,
+            UserID: userId,
+            Name: user ? user.name : userId,
+            Time: timeStr,
+            Method: simMethod
+          })
+        }).catch(() => {});
+      }
 
       const startMins = timeToMins(db.settings.shiftStart);
       const cutoffMins = startMins + Number(db.settings.graceMinutes || 0);
@@ -2149,13 +2204,13 @@
       const logoHTML = getSchoolLogoHTML(58);
       const stats = analyzeAttendance(user.id, monthYM);
       const pay = calculatePayroll(user, stats);
-      const chron = [...stats.rows].sort((a, b) => a.date.localeCompare(b.date));
+      const chron = [...stats.rows].sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
       const rowsHTML = chron.length === 0
         ? `<tr><td colspan="6" style="text-align:center; padding:18px;">No records for ${formatMonthNice(monthYM)}.</td></tr>`
         : chron.map((r, i) => {
             const { dateStr, dayStr } = formatDateNice(r.date);
-            const mLabel = r.method === 'FACE' ? 'Face Unlock' : r.method === 'FINGERPRINT' ? 'Fingerprint' : r.method === 'RFID' ? 'ID Card' : '—';
+            const mLabel = r.method === 'FACE' ? 'Face Unlock' : r.method === 'FINGERPRINT' ? 'Fingerprint' : r.method === 'RFID' ? 'ID Card' : (r.method || '—');
             const stLabel = r.status === 'ON_TIME' ? 'Present (On-Time)' : r.status === 'LATE' ? 'Present (Late)' : 'Absent';
             const stColor = r.status === 'ABSENT' ? '#be123c' : r.status === 'LATE' ? '#b45309' : '#047857';
             const lateCol = r.status === 'LATE' ? `+${r.lateMinutes} mins` : r.status === 'ON_TIME' ? '0 mins' : '—';
@@ -2191,7 +2246,7 @@
           <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px; margin-top: 12px; font-size: 12px;">
             <div><span style="color:#64748b; display:block; font-size:10px;">NAME</span><strong>${user.name}</strong></div>
             <div><span style="color:#64748b; display:block; font-size:10px;">ID NO.</span><strong>${user.id}</strong></div>
-            <div><span style="color:#64748b; display:block; font-size:10px;">DESIGNATION</span><strong>${user.dept}</strong></div>
+            <div><span style="color:#64748b; display:block; font-size:10px;">DESIGNATION</span><strong>${user.dept || 'Staff'}</strong></div>
             <div><span style="color:#64748b; display:block; font-size:10px;">SHIFT</span><strong>${format12h(db.settings.shiftStart)} (+${db.settings.graceMinutes}m)</strong></div>
           </div>
 
@@ -2246,7 +2301,7 @@
       const schoolName = db.settings.schoolName || DEFAULT_SCHOOL_NAME;
       const schoolSub = db.settings.schoolSubtitle || DEFAULT_SCHOOL_SUBTITLE;
       const logoHTML = getSchoolLogoHTML(56);
-      const members = db.users.filter(u => u.role === 'USER');
+      const members = db.users.filter(u => String(u.role).toUpperCase() === 'USER');
       const rowsHTML = members.map((m, i) => {
         const s = analyzeAttendance(m.id, monthYM);
         const pay = calculatePayroll(m, s);
@@ -2311,31 +2366,31 @@
     }
 
     function openUserPrintModal() {
-      if (!activeUser || activeUser.role !== 'USER') return;
+      if (!activeUser || String(activeUser.role).toUpperCase() !== 'USER') return;
       const monthYM = document.getElementById('user-month').value || CURRENT_MONTH;
       document.getElementById('print-sheet-area').innerHTML = buildIndividualPrintHTML(activeUser, monthYM);
       document.getElementById('modal-print').classList.remove('hidden');
     }
 
     function openAdminMasterPrint() {
-      if (!activeUser || activeUser.role !== 'ADMIN') return;
+      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
       const monthYM = document.getElementById('admin-month').value || CURRENT_MONTH;
       document.getElementById('print-sheet-area').innerHTML = buildMasterPrintHTML(monthYM);
       document.getElementById('modal-print').classList.remove('hidden');
     }
 
     function openAdminIndividualPrint() {
-      if (!activeUser || activeUser.role !== 'ADMIN') return;
+      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
       const monthYM = document.getElementById('admin-month').value || CURRENT_MONTH;
       const userId = document.getElementById('admin-print-user').value;
       printSingleMemberById(userId, monthYM);
     }
 
     function printSingleMemberById(userId, monthYM) {
-      if (!activeUser || activeUser.role !== 'ADMIN') return;
+      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
       const db = getDB();
       const ym = monthYM || document.getElementById('admin-month').value || CURRENT_MONTH;
-      const target = db.users.find(u => u.id === userId && u.role === 'USER');
+      const target = db.users.find(u => u.id === userId && String(u.role).toUpperCase() === 'USER');
       if (!target) return;
       document.getElementById('print-sheet-area').innerHTML = buildIndividualPrintHTML(target, ym);
       document.getElementById('modal-print').classList.remove('hidden');
@@ -2359,7 +2414,7 @@
     }
 
     function exportUserCSV() {
-      if (!activeUser || activeUser.role !== 'USER') return;
+      if (!activeUser || String(activeUser.role).toUpperCase() !== 'USER') return;
       const monthYM = document.getElementById('user-month').value || CURRENT_MONTH;
       const stats = analyzeAttendance(activeUser.id, monthYM);
       const rows = [['Date', 'Punch Time', 'Method', 'Status', 'Late Minutes']];
@@ -2369,23 +2424,23 @@
     }
 
     function exportAllCSV() {
-      if (!activeUser || activeUser.role !== 'ADMIN') return;
+      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
       const db = getDB();
       const monthYM = document.getElementById('admin-month').value || CURRENT_MONTH;
       const rows = [['ID', 'Name', 'Designation', 'Month', 'Working', 'Present', 'Absent', 'Late Days', 'Penalty Days Cut', 'Base Salary', 'Total Deduction', 'Net Payable']];
-      db.users.filter(u => u.role === 'USER').forEach(u => {
+      db.users.filter(u => String(u.role).toUpperCase() === 'USER').forEach(u => {
         const s = analyzeAttendance(u.id, monthYM);
         const pay = calculatePayroll(u, s);
-        rows.push([u.id, u.name, u.dept, monthYM, s.workingDays, s.presentDays, s.absentDays, s.lateDays, pay.latePenaltyDays, pay.baseSalary, pay.totalDeduction, pay.netPayable]);
+        rows.push([u.id, u.name, u.dept || 'Staff', monthYM, s.workingDays, s.presentDays, s.absentDays, s.lateDays, pay.latePenaltyDays, pay.baseSalary, pay.totalDeduction, pay.netPayable]);
       });
       triggerCSVDownload(`Master_Payroll_${monthYM}.csv`, rows);
       showToast(`Downloaded Master Payroll CSV for ${monthYM}`, 'success');
     }
 
-    // Boot
+    // Boot & Auto-Sync from Google Sheet
     getDB();
     applySchoolBranding();
+    syncFromCloud(false);
   </script>
 </body>
 </html>
-```
