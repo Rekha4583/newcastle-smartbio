@@ -1,20 +1,28 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEWCASTLE INTL SCHOOL — SmartBio Attendance & Payroll</title>
+  <title>NEWCASTLE INTERNATIONAL SCHOOL — SmartBio Attendance & Payroll</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
+      --navy-deep: #0b1a33;
+      --navy: #0f2447;
+      --navy-mid: #163261;
+      --gold: #d4af37;
+      --gold-light: #f1d279;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --gold-border: rgba(212, 175, 55, 0.42);
+      --bg: #eef2f7;
+      --surface: rgba(255, 255, 255, 0.96);
       --surface-alt: #f8fafc;
       --border: #e2e8f0;
       --text: #0f172a;
       --text-muted: #64748b;
-      --primary: #1e40af;
-      --primary-hover: #1e3a8a;
-      --primary-soft: #eff6ff;
+      --primary: #0f2447;
+      --primary-hover: #1a3b70;
+      --primary-soft: #edf2f9;
       --emerald: #059669;
       --emerald-soft: #ecfdf5;
       --emerald-border: #a7f3d0;
@@ -26,9 +34,9 @@
       --rose-border: #fecdd3;
       --cyan: #0891b2;
       --cyan-soft: #ecfeff;
-      --slate-dark: #0f172a;
-      --radius: 14px;
-      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+      --shadow: 0 10px 30px -6px rgba(11, 26, 51, 0.09), 0 3px 10px -2px rgba(11, 26, 51, 0.05);
+      --shadow-hover: 0 16px 36px -8px rgba(11, 26, 51, 0.16), 0 6px 14px -4px rgba(212, 175, 55, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,68 +49,165 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated Ambient Background for Login Mode */
+    body.login-mode {
+      background: linear-gradient(135deg, #071124 0%, #0b1a33 38%, #0f2447 72%, #132d5e 100%);
+      background-size: 200% 200%;
+      animation: navyShift 16s ease infinite;
+    }
+    @keyframes navyShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .ambient-orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    body.login-mode .ambient-orbs { opacity: 1; }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      animation: floatOrb 18s ease-in-out infinite;
+    }
+    .orb-gold {
+      width: 380px; height: 380px;
+      top: -90px; right: -60px;
+      background: radial-gradient(circle, rgba(241, 210, 121, 0.34), rgba(212, 175, 55, 0.08) 70%);
+    }
+    .orb-blue {
+      width: 460px; height: 460px;
+      bottom: -140px; left: -100px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.25), rgba(30, 64, 175, 0.05) 70%);
+      animation-delay: -6s;
+    }
+    .orb-gold-sm {
+      width: 220px; height: 220px;
+      bottom: 22%; right: 14%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.22), transparent 70%);
+      animation-delay: -11s;
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(24px, -28px) scale(1.06); }
+      66% { transform: translate(-20px, 18px) scale(0.95); }
     }
 
     .hidden { display: none !important; }
-    .container { max-width: 1160px; width: 100%; margin: 0 auto; padding: 0 16px; }
+    .container { max-width: 1180px; width: 100%; margin: 0 auto; padding: 0 18px; position: relative; z-index: 1; }
 
+    /* Top Header */
     header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
       position: sticky;
       top: 0;
       z-index: 30;
+      box-shadow: 0 4px 20px rgba(11, 26, 51, 0.06);
+    }
+    body.login-mode header {
+      background: rgba(11, 26, 51, 0.55);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    body.login-mode header .brand-title { color: #ffffff; }
+    body.login-mode header .brand-sub { color: #cbd5e1; }
+    body.login-mode header .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border-color: rgba(241, 210, 121, 0.45);
+    }
+    body.login-mode header .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.22);
     }
     .header-inner {
-      min-height: 68px;
+      min-height: 70px;
       padding: 8px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
-      width: 42px; height: 42px;
+      width: 46px; height: 46px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #1e40af, #0f172a);
-      color: #fff;
+      background: #ffffff;
+      border: 2px solid var(--gold);
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
-      font-weight: 800;
-      font-size: 16px;
+      overflow: hidden;
+      padding: 2px;
+      box-shadow: 0 4px 12px rgba(11, 26, 51, 0.18);
     }
-    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: #0f172a; }
-    .brand-sub { font-size: 11.5px; color: var(--text-muted); }
+    .brand-logo img, .brand-logo svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: 0.01em; color: var(--navy); }
+    .brand-sub { font-size: 11px; color: var(--text-muted); }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
+    /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 14px;
-      border-radius: 10px;
+      padding: 9px 15px;
+      border-radius: 11px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: all 0.15s ease;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       white-space: nowrap;
       font-family: inherit;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-dark { background: var(--slate-dark); color: #fff; }
-    .btn-dark:hover { background: #1e293b; }
-    .btn-emerald { background: var(--emerald); color: #fff; }
-    .btn-emerald:hover { background: #047857; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0f2447 0%, #1d4ed8 100%);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(15, 36, 71, 0.28);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #163261 0%, #1e40af 100%);
+      box-shadow: 0 6px 18px rgba(15, 36, 71, 0.36);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37 0%, #f1d279 52%, #c99e26 100%);
+      color: #0b1a33;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.32);
+    }
+    .btn-gold:hover { filter: brightness(1.04); box-shadow: 0 8px 22px rgba(212, 175, 55, 0.44); }
+    .btn-dark {
+      background: linear-gradient(135deg, #0b1a33 0%, #163261 100%);
+      color: #f1d279;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      box-shadow: 0 4px 14px rgba(11, 26, 51, 0.28);
+    }
+    .btn-dark:hover { background: linear-gradient(135deg, #0f2447 0%, #1d3f7a 100%); color: #fff; }
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+    .btn-emerald:hover { background: linear-gradient(135deg, #047857 0%, #059669 100%); }
     .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
-    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-outline:hover { background: var(--surface-alt); border-color: #cbd5e1; }
     .btn-rose-soft { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
     .btn-rose-soft:hover { background: #ffe4e6; }
     .btn-amber-soft { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-    .btn-block { width: 100%; padding: 11px 16px; font-size: 14px; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+    .btn-block { width: 100%; padding: 12px 16px; font-size: 14px; }
 
     .pulse-dot {
       width: 8px; height: 8px; border-radius: 50%; background: #34d399;
@@ -114,215 +219,292 @@
       50% { opacity: 0.4; transform: scale(0.85); }
     }
 
-    main { flex: 1; padding: 24px 0 40px; }
+    main { flex: 1; padding: 28px 0 44px; }
 
+    .fade-in { animation: viewEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
+      transition: box-shadow 0.22s ease, transform 0.22s ease;
     }
-    .card-body { padding: 20px; }
+    .card-body { padding: 22px; }
     .card-header {
       padding: 15px 20px;
       border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
 
+    /* Form Controls */
     .form-group { margin-bottom: 14px; }
     .form-label {
       display: block;
       font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       color: #334155;
       margin-bottom: 5px;
     }
     .form-control {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 10.5px 13px;
+      border-radius: 11px;
       border: 1px solid #cbd5e1;
       font-size: 13.5px;
       font-family: inherit;
       color: var(--text);
       background: #fff;
       outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.14); }
+    .form-control:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22); }
     .uppercase { text-transform: uppercase; }
 
+    /* Frosted Glassmorphism Login Card */
     .front-login-container {
-      max-width: 460px;
-      margin: 24px auto;
+      max-width: 440px;
+      margin: 28px auto;
+      background: rgba(15, 36, 71, 0.56);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(241, 210, 121, 0.38);
+      border-radius: 24px;
+      box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      overflow: hidden;
     }
     .school-hero-banner {
-      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
-      color: #fff;
-      padding: 26px 24px 22px;
-      border-radius: var(--radius) var(--radius) 0 0;
+      background: linear-gradient(180deg, rgba(11, 26, 51, 0.52) 0%, rgba(15, 36, 71, 0.12) 100%);
+      padding: 34px 24px 24px;
       text-align: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
     }
     .school-emblem {
-      width: 56px; height: 56px;
-      border-radius: 16px;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.28);
+      width: 118px; height: 118px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--gold-light);
       display: inline-flex; align-items: center; justify-content: center;
-      margin-bottom: 10px;
-      font-size: 24px;
+      overflow: hidden;
+      padding: 5px;
+      box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.16), 0 14px 32px rgba(0, 0, 0, 0.42);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .school-hero-title {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      line-height: 1.3;
+    .school-emblem:hover { transform: scale(1.04) rotate(1deg); }
+    .school-emblem img, .school-emblem svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    #view-login .form-label { color: #e2e8f0; }
+    #view-login .form-control {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
     }
-    .school-hero-sub {
-      font-size: 12.5px;
-      color: #cbd5e1;
-      margin-top: 4px;
+    #view-login .form-control::placeholder { color: rgba(226, 232, 240, 0.65); }
+    #view-login .form-control:focus {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(241, 210, 121, 0.28);
     }
 
     .auth-tabs {
-      display: flex; gap: 6px; background: var(--surface-alt);
-      padding: 5px; border-radius: 11px; border: 1px solid var(--border);
-      margin-bottom: 18px;
+      display: flex; gap: 6px;
+      background: rgba(7, 17, 36, 0.55);
+      padding: 5px; border-radius: 99px;
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      margin-bottom: 20px;
     }
     .auth-tab {
-      flex: 1; padding: 9px 10px; border-radius: 8px; border: none;
+      flex: 1; padding: 10px 12px; border-radius: 99px; border: none;
       background: transparent; font-size: 13px; font-weight: 800;
-      color: var(--text-muted); cursor: pointer; transition: 0.15s;
+      color: #cbd5e1; cursor: pointer; transition: all 0.22s ease;
+      font-family: inherit;
     }
     .auth-tab.active {
-      background: #fff;
-      color: var(--primary);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.09);
+      background: linear-gradient(135deg, #d4af37 0%, #f1d279 100%);
+      color: #0b1a33;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.36);
     }
     .auth-tab.admin-active {
-      background: #0f172a;
-      color: #fff;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+      background: linear-gradient(135deg, #1e3a8a 0%, #0b1a33 100%);
+      color: #f1d279;
+      border: 1px solid rgba(241, 210, 121, 0.55);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
     }
 
+    /* Dashboard Layouts */
     .stack { display: flex; flex-direction: column; gap: 20px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     @media (min-width: 900px) { .kpi-grid { grid-template-columns: repeat(6, 1fr); } }
 
     .kpi-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 14px;
+      border-top: 3.5px solid var(--navy);
+      border-radius: 15px;
+      padding: 15px 14px;
       box-shadow: var(--shadow);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
     }
-    .kpi-label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
-    .kpi-val { font-size: 23px; font-weight: 800; margin-top: 4px; }
+    .kpi-box:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    .kpi-box.accent-gold { border-top-color: var(--gold); }
+    .kpi-box.accent-emerald { border-top-color: var(--emerald); }
+    .kpi-box.accent-amber { border-top-color: var(--amber); }
+    .kpi-box.accent-rose { border-top-color: var(--rose); }
+    .kpi-box.accent-cyan { border-top-color: var(--cyan); }
+    .kpi-label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.03em; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
     .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
+    /* Salary Statement Card */
     .salary-header {
-      background: linear-gradient(90deg, #0f172a, #1e3a8a);
+      background: linear-gradient(120deg, #0b1a33 0%, #0f2447 60%, #1a3b70 100%);
       color: #fff;
-      padding: 14px 20px;
-      border-radius: 13px 13px 0 0;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding: 16px 20px;
+      border-radius: 15px 15px 0 0;
+      border-bottom: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
     }
     .salary-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 18px;
     }
     @media (min-width: 900px) { .salary-grid { grid-template-columns: repeat(6, 1fr); } }
     .sal-item {
-      padding: 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-alt);
+      padding: 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-alt);
+      transition: transform 0.2s ease;
     }
+    .sal-item:hover { transform: translateY(-2px); }
     .sal-item.net { background: var(--emerald-soft); border: 2px solid #34d399; }
     .sal-item.warn { background: var(--amber-soft); border-color: var(--amber-border); }
     .sal-item.danger { background: var(--rose-soft); border-color: var(--rose-border); }
 
+    .penalty-bar-wrap { padding: 0 18px 18px; }
+    .penalty-track {
+      width: 100%; height: 10px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .penalty-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #f59e0b 0%, #d4af37 55%, #e11d48 100%);
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .two-col { display: grid; grid-template-columns: 1fr; gap: 18px; }
     @media (min-width: 850px) { .two-col { grid-template-columns: 1fr 1fr; } }
 
-    .scroll-list { max-height: 230px; overflow-y: auto; padding: 0 18px; }
+    .scroll-list { max-height: 235px; overflow-y: auto; padding: 0 18px; }
     .list-row {
       padding: 11px 0; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .list-row:last-child { border-bottom: none; }
 
+    /* Badges */
     .badge {
       display: inline-flex; align-items: center; gap: 4px;
-      padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 700;
+      padding: 3.5px 9.5px; border-radius: 99px; font-size: 11px; font-weight: 700;
     }
     .badge-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
     .badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
     .badge-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
     .badge-cyan { background: var(--cyan-soft); color: var(--cyan); border: 1px solid #a5f3fc; }
-    .badge-indigo { background: var(--primary-soft); color: var(--primary); border: 1px solid #bfdbfe; }
+    .badge-indigo { background: var(--primary-soft); color: var(--primary); border: 1px solid #cbd5e1; }
+    .badge-gold { background: var(--gold-soft); color: var(--gold-light); border: 1px solid var(--gold-border); }
 
+    /* Tables */
     .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
     th {
-      background: var(--surface-alt);
-      border-bottom: 1px solid var(--border);
-      padding: 11px 14px;
-      font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted);
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border-bottom: 2px solid rgba(212, 175, 55, 0.35);
+      padding: 12px 14px;
+      font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--navy);
       white-space: nowrap;
+      letter-spacing: 0.03em;
     }
     td {
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       font-size: 13px;
     }
-    tr:hover td { background: #f8fafc; }
+    tbody tr:nth-child(even) td { background: rgba(248, 250, 252, 0.7); }
+    tbody tr:hover td { background: rgba(212, 175, 55, 0.08); }
 
     .admin-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
     @media (min-width: 900px) { .admin-grid { grid-template-columns: 1fr 1fr; } }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
+    /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 50;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(7, 17, 36, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: flex; align-items: center; justify-content: center;
       padding: 16px; overflow-y: auto;
     }
     .modal-box {
-      background: #0f172a; color: #fff;
-      border: 1px solid #334155; border-radius: 20px;
+      background: #0b1a33; color: #fff;
+      border: 1px solid var(--gold-border); border-radius: 22px;
       max-width: 440px; width: 100%; overflow: hidden;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.6);
+      animation: viewEnter 0.25s ease;
     }
     .modal-light {
       background: #fff; color: var(--text);
-      border-radius: 16px; max-width: 900px; width: 100%;
+      border-radius: 18px; max-width: 900px; width: 100%;
       max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.45);
+      animation: viewEnter 0.25s ease;
     }
     .method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .method-btn {
-      padding: 10px 6px; border-radius: 11px;
-      border: 1px solid #334155; background: #1e293b; color: #cbd5e1;
+      padding: 10px 6px; border-radius: 12px;
+      border: 1px solid #334155; background: #163261; color: #e2e8f0;
       display: flex; flex-direction: column; align-items: center; gap: 5px;
       font-size: 12px; font-weight: 700; cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
     }
     .method-btn.active {
-      border: 2px solid #22d3ee; background: rgba(34, 211, 238, 0.14); color: #67e8f9;
+      border: 2px solid var(--gold-light); background: rgba(212, 175, 55, 0.2); color: var(--gold-light);
     }
 
+    /* Toast */
     #toast-container {
-      position: fixed; top: 16px; right: 16px; z-index: 99;
-      display: flex; flex-direction: column; gap: 8px; max-width: 340px; width: calc(100% - 32px);
+      position: fixed; top: 18px; right: 18px; z-index: 99;
+      display: flex; flex-direction: column; gap: 8px; max-width: 340px; width: calc(100% - 36px);
       pointer-events: none;
     }
     .toast {
       pointer-events: auto;
-      padding: 12px 14px; border-radius: 12px; color: #fff;
+      padding: 12px 15px; border-radius: 13px; color: #fff;
       font-size: 13px; font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+      border: 1px solid rgba(255,255,255,0.18);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      animation: viewEnter 0.25s ease;
     }
-    .toast-success { background: #059669; }
-    .toast-error { background: #e11d48; }
-    .toast-info { background: #1e293b; }
+    .toast-success { background: linear-gradient(135deg, #059669, #047857); }
+    .toast-error { background: linear-gradient(135deg, #e11d48, #be123c); }
+    .toast-info { background: linear-gradient(135deg, #0b1a33, #163261); border-color: var(--gold-border); }
 
+    /* Print Sheet */
     .a4-sheet {
       background: #fff; color: #0f172a;
       max-width: 210mm; margin: 0 auto; padding: 24px;
@@ -334,6 +516,7 @@
 
     @media print {
       @page { size: A4 portrait; margin: 12mm; }
+      body { background: #fff !important; }
       body * { visibility: hidden; }
       #print-sheet-area, #print-sheet-area * { visibility: visible; }
       #print-sheet-area {
@@ -343,18 +526,33 @@
       .no-print { display: none !important; }
     }
 
+    /* Clean Single-Line Footer */
     footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 14px 0;
+      background: rgba(255, 255, 255, 0.92);
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 13px 0;
       font-size: 12.5px;
-      color: var(--text-muted);
-      display: block !important;
-      visibility: visible !important;
+      font-weight: 700;
+      text-align: center;
+      color: var(--navy);
+      position: relative;
+      z-index: 1;
+    }
+    body.login-mode footer {
+      background: rgba(11, 26, 51, 0.58);
+      border-top: 1px solid rgba(212, 175, 55, 0.22);
+      color: var(--gold-light);
     }
   </style>
 </head>
-<body>
+<body class="login-mode">
+
+  <!-- Animated Floating Ambient Orbs (Login Screen) -->
+  <div class="ambient-orbs no-print" aria-hidden="true">
+    <div class="orb orb-gold"></div>
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-gold-sm"></div>
+  </div>
 
   <div id="toast-container"></div>
 
@@ -362,10 +560,10 @@
   <header class="no-print">
     <div class="container header-inner">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">🏫</div>
+        <div class="brand-logo" id="header-school-logo" aria-label="School Logo"></div>
         <div>
-          <div class="brand-title" id="header-school-name">NEWCASTLE INTL SCHOOL</div>
-          <div class="brand-sub" id="header-school-sub" data-i18n="tagline">Smart Biometric Attendance & Payroll Portal</div>
+          <div class="brand-title" id="header-school-name">NEWCASTLE INTERNATIONAL SCHOOL</div>
+          <div class="brand-sub" id="header-school-sub">A House of Creative Education • Japani bazar, Zia soroni, Soniakra, Dhaka-1236</div>
         </div>
       </div>
 
@@ -374,7 +572,8 @@
           <span id="lang-btn-text">বাংলা</span>
         </button>
 
-        <button type="button" id="hdr-sync-btn" class="btn btn-outline btn-sm hidden" onclick="syncFromCloud(true)">
+        <!-- Admin-Only Controls in Header -->
+        <button type="button" id="hdr-sync-btn" class="btn btn-outline btn-sm hidden" onclick="syncFromCloud()">
           ↻ Sync
         </button>
         <button type="button" id="hdr-punch-btn" class="btn btn-dark btn-sm hidden" onclick="openPunchModal()">
@@ -391,15 +590,13 @@
 
   <main class="container">
 
-    <!-- ==================== 1. FRONT PAGE LOGIN ==================== -->
-    <section id="view-login" class="card front-login-container">
+    <!-- ==================== 1. CLEAN FRONT PAGE (ONLY SCHOOL LOGO + USER LOGIN & ADMIN LOGIN) ==================== -->
+    <section id="view-login" class="front-login-container fade-in">
       <div class="school-hero-banner">
-        <div class="school-emblem">🎓</div>
-        <h1 class="school-hero-title" id="front-school-name">NEWCASTLE INTL SCHOOL</h1>
-        <p class="school-hero-sub" id="front-school-address" data-i18n="schoolSubtitle">Biometric Attendance & Payroll Management System</p>
+        <div class="school-emblem" id="front-school-logo"></div>
       </div>
 
-      <div class="card-body" style="padding: 24px;">
+      <div class="card-body" style="padding: 24px 26px 28px;">
         <div class="auth-tabs">
           <button type="button" id="tab-user-login" class="auth-tab active" onclick="switchLoginMode('USER')" data-i18n="userLoginTab">
             👤 User Login
@@ -412,17 +609,17 @@
         <!-- USER LOGIN FORM -->
         <form id="form-user-login" onsubmit="submitUserLogin(event)">
           <div class="form-group">
-            <label class="form-label" data-i18n="userIdLabel">User ID Number (আইডি নম্বর)</label>
-            <input type="text" id="user-login-id" class="form-control uppercase" required autocomplete="username" placeholder="e.g. TCH001" />
+            <label class="form-label" data-i18n="userIdLabel">User ID Number</label>
+            <input type="text" id="user-login-id" class="form-control uppercase" required autocomplete="username" placeholder="Enter your ID No." />
           </div>
           <div class="form-group">
-            <label class="form-label" data-i18n="passLabel">Password (পাসওয়ার্ড)</label>
+            <label class="form-label" data-i18n="passLabel">Password</label>
             <input type="password" id="user-login-pass" class="form-control" required autocomplete="current-password" placeholder="Enter your Password" />
           </div>
-          <button type="submit" class="btn btn-primary btn-block" data-i18n="userLoginBtn">
+          <button type="submit" class="btn btn-gold btn-block" data-i18n="userLoginBtn">
             Login to My Account
           </button>
-          <p style="font-size: 11.5px; color: var(--text-muted); text-align: center; margin-top: 12px;" data-i18n="privacyNote">
+          <p style="font-size: 11.5px; color: #cbd5e1; text-align: center; margin-top: 14px;" data-i18n="privacyNote">
             🔒 Each user can only view their own personal attendance & salary details.
           </p>
         </form>
@@ -430,11 +627,11 @@
         <!-- ADMIN LOGIN FORM -->
         <form id="form-admin-login" class="hidden" onsubmit="submitAdminLogin(event)">
           <div class="form-group">
-            <label class="form-label" data-i18n="adminIdLabel">Admin ID (অ্যাডমিন আইডি)</label>
-            <input type="text" id="admin-login-id" class="form-control uppercase" required autocomplete="username" placeholder="e.g. ADMIN01" />
+            <label class="form-label" data-i18n="adminIdLabel">Admin ID</label>
+            <input type="text" id="admin-login-id" class="form-control uppercase" required autocomplete="username" placeholder="Enter Admin ID" />
           </div>
           <div class="form-group">
-            <label class="form-label" data-i18n="adminPassLabel">Admin Password (অ্যাডমিন পাসওয়ার্ড)</label>
+            <label class="form-label" data-i18n="adminPassLabel">Admin Password</label>
             <input type="password" id="admin-login-pass" class="form-control" required autocomplete="current-password" placeholder="Enter Admin Password" />
           </div>
           <button type="submit" class="btn btn-dark btn-block" data-i18n="adminLoginBtn">
@@ -444,19 +641,20 @@
       </div>
     </section>
 
-    <!-- ==================== 2. USER PERSONAL DASHBOARD ==================== -->
-    <section id="view-user" class="stack hidden">
+    <!-- ==================== 2. USER PERSONAL DASHBOARD (STRICTLY ISOLATED) ==================== -->
+    <section id="view-user" class="stack fade-in hidden">
+
       <div class="card card-body" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
         <div style="display: flex; align-items: center; gap: 14px;">
-          <div id="u-avatar" style="width: 52px; height: 52px; border-radius: 14px; background: var(--primary); color: #fff; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center;">
-            MH
+          <div id="u-avatar" style="width: 52px; height: 52px; border-radius: 14px; background: var(--primary); color: #f1d279; border: 2px solid var(--gold); font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center;">
+            RA
           </div>
           <div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <h2 id="u-name" style="font-size: 19px; font-weight: 800;">Mahmudul Hasan</h2>
-              <span id="u-id" class="badge badge-indigo">TCH001</span>
+              <h2 id="u-name" style="font-size: 19px; font-weight: 800;">Rahim Ahmed</h2>
+              <span id="u-id" class="badge badge-indigo">EMP-101</span>
             </div>
-            <div id="u-dept" style="font-size: 13px; color: var(--text-muted);">Staff</div>
+            <div id="u-dept" style="font-size: 13px; color: var(--text-muted);">IT & Operations</div>
             <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
               <span data-i18n="shiftLabel">Shift Start:</span> <strong id="u-shift" style="color: var(--text);">09:00 AM (+15m grace)</strong>
             </div>
@@ -475,13 +673,14 @@
         </div>
       </div>
 
+      <!-- 6 Personal KPI Cards -->
       <div class="kpi-grid">
-        <div class="kpi-box">
+        <div class="kpi-box accent-gold">
           <div class="kpi-label" data-i18n="kpiWork">Working Days</div>
           <div id="kpi-work" class="kpi-val">0</div>
           <div class="kpi-sub" data-i18n="kpiWorkSub">Scheduled days</div>
         </div>
-        <div class="kpi-box" style="border-color: var(--emerald-border);">
+        <div class="kpi-box accent-emerald">
           <div class="kpi-label" style="color: var(--emerald);" data-i18n="kpiPresent">Present</div>
           <div id="kpi-present" class="kpi-val" style="color: var(--emerald);">0</div>
           <div id="kpi-rate" class="kpi-sub" style="color: var(--emerald); font-weight: 700;">0% Rate</div>
@@ -491,29 +690,30 @@
           <div id="kpi-ontime" class="kpi-val">0</div>
           <div class="kpi-sub" data-i18n="kpiOnTimeSub">Punctual days</div>
         </div>
-        <div class="kpi-box" style="border-color: var(--rose-border);">
+        <div class="kpi-box accent-rose">
           <div class="kpi-label" style="color: var(--rose);" data-i18n="kpiAbsent">Absent</div>
           <div id="kpi-absent" class="kpi-val" style="color: var(--rose);">0</div>
-          <div id="kpi-absentSub" class="kpi-sub">Missed days</div>
+          <div class="kpi-sub" data-i18n="kpiAbsentSub">Missed days</div>
         </div>
-        <div class="kpi-box" style="border-color: var(--amber-border);">
+        <div class="kpi-box accent-amber">
           <div class="kpi-label" style="color: var(--amber);" data-i18n="kpiLate">Late Days</div>
           <div id="kpi-late" class="kpi-val" style="color: var(--amber);">0</div>
           <div class="kpi-sub" data-i18n="kpiLateSub">After grace period</div>
         </div>
-        <div class="kpi-box" style="border-color: #bfdbfe;">
-          <div class="kpi-label" style="color: var(--primary);" data-i18n="kpiLateMins">Total Late Time</div>
-          <div id="kpi-latemins" class="kpi-val" style="color: var(--primary);">0m</div>
+        <div class="kpi-box accent-cyan">
+          <div class="kpi-label" style="color: var(--cyan);" data-i18n="kpiLateMins">Total Late Time</div>
+          <div id="kpi-latemins" class="kpi-val" style="color: var(--cyan);">0m</div>
           <div class="kpi-sub" data-i18n="kpiLateMinsSub">Cumulative minutes</div>
         </div>
       </div>
 
+      <!-- Personal Monthly Salary & Late Deduction Card -->
       <div class="card" style="overflow: hidden;">
         <div class="salary-header">
           <div style="font-weight: 800; font-size: 14.5px;" data-i18n="salTitle">
             💰 My Monthly Salary & Late Deduction Statement
           </div>
-          <span id="sal-rule-tag" class="badge badge-amber">Rule: 3 Late Days = 1 Day Salary Cut</span>
+          <span id="sal-rule-tag" class="badge badge-gold">Rule: 3 Late Days = 1 Day Salary Cut</span>
         </div>
         <div class="salary-grid">
           <div class="sal-item">
@@ -547,8 +747,18 @@
             <div class="kpi-sub" style="color: var(--emerald); font-weight: 700;" data-i18n="salNetSub">Final payable salary</div>
           </div>
         </div>
+        <div class="penalty-bar-wrap">
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; color:var(--text-muted);">
+            <span data-i18n="penaltyProgressLabel">Late Penalty Progress (Next 1-Day Salary Cut)</span>
+            <span id="sal-bar-label" style="color:var(--amber);">0 / 3</span>
+          </div>
+          <div class="penalty-track">
+            <div id="sal-bar-fill" class="penalty-fill"></div>
+          </div>
+        </div>
       </div>
 
+      <!-- Exact Late Dates & Absent Dates -->
       <div class="two-col">
         <div class="card" style="border-color: var(--amber-border);">
           <div class="card-header" style="background: var(--amber-soft);">
@@ -567,6 +777,7 @@
         </div>
       </div>
 
+      <!-- Daily Log Table -->
       <div class="card">
         <div class="card-header">
           <div>
@@ -574,7 +785,7 @@
             <div style="font-size: 12px; color: var(--text-muted);">Face Unlock, Fingerprint & RFID Card scan records</div>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <input type="text" id="filter-date" class="form-control" style="width: 165px; padding: 6px 10px; font-size: 12.5px;" placeholder="Filter date (YYYY-MM-DD)" oninput="renderUserDashboard()" />
+            <input type="text" id="filter-date" class="form-control" style="width: 175px; padding: 6px 10px; font-size: 12.5px;" placeholder="Filter date (YYYY-MM-DD)" oninput="renderUserDashboard()" />
             <select id="filter-status" class="form-control" style="width: 145px; padding: 6px 10px; font-size: 12.5px; font-weight: 700;" onchange="renderUserDashboard()">
               <option value="ALL">All Status</option>
               <option value="ON_TIME">On-Time</option>
@@ -601,24 +812,26 @@
     </section>
 
     <!-- ==================== 3. ADMIN CONTROL DASHBOARD ==================== -->
-    <section id="view-admin" class="stack hidden">
-      <div class="card card-body" style="background: #0f172a; color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+    <section id="view-admin" class="stack fade-in hidden">
+
+      <div class="card card-body" style="background: linear-gradient(120deg, #0b1a33 0%, #0f2447 65%, #163261 100%); color: #fff; border-bottom: 3px solid #d4af37; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
         <div>
-          <span class="badge badge-amber" style="margin-bottom: 6px;">🛡️ Administrator Portal</span>
-          <h2 id="adm-school-banner" style="font-size: 20px; font-weight: 800;">NEWCASTLE INTL SCHOOL</h2>
-          <p style="font-size: 12.5px; color: #94a3b8;">Manage School Info, Shift Timing, Salary Deduction Rules, Members & Monthly Reports</p>
+          <span class="badge badge-gold" style="margin-bottom: 6px;">🛡️ Administrator Portal</span>
+          <h2 id="adm-school-banner" style="font-size: 19px; font-weight: 800;">NEWCASTLE INTERNATIONAL SCHOOL</h2>
+          <p style="font-size: 12.5px; color: #cbd5e1;">Manage School Info, Logo, Shift Timing, Salary Deduction Rules, Members & Monthly Reports</p>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="openPunchModal()">
+          <button type="button" class="btn btn-gold btn-sm" onclick="openPunchModal()">
             + Device Punch Simulator
           </button>
           <button type="button" class="btn btn-outline btn-sm" onclick="resetDemoDatabase()" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.25);">
-            Reset Local Cache
+            Reset Demo Data
           </button>
         </div>
       </div>
 
       <div class="admin-grid">
+        <!-- Settings Card -->
         <div class="card card-body">
           <h3 style="font-size: 15.5px; font-weight: 800; margin-bottom: 12px;">🏫 School, Shift & Salary Deduction Rules</h3>
           <form onsubmit="saveAdminSettings(event)">
@@ -635,12 +848,23 @@
 
             <div class="grid-2">
               <div class="form-group">
-                <label class="form-label">Office / School Start Time</label>
+                <label class="form-label">Shift Start Time</label>
                 <input type="time" id="cfg-start" class="form-control" required />
               </div>
               <div class="form-group">
-                <label class="form-label">Grace Period (Mins)</label>
+                <label class="form-label">Grace Period (Minutes)</label>
                 <input type="number" id="cfg-grace" class="form-control" min="0" max="120" required />
+              </div>
+            </div>
+
+            <div style="background: #f8fafc; border: 1px solid var(--border); padding: 11px 12px; border-radius: 11px; margin-bottom: 14px;">
+              <div style="font-size: 12px; font-weight: 800; color: #0f2447; margin-bottom: 8px;">🖼️ School Logo (Default Crest or Custom Upload)</div>
+              <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <div id="cfg-logo-preview" style="width: 48px; height: 48px; border-radius: 10px; background: #fff; border: 1.5px solid #d4af37; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 2px; flex-shrink: 0;"></div>
+                <div style="flex: 1; min-width: 170px;">
+                  <input type="file" id="cfg-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="form-control" style="padding: 6px; font-size: 12px;" onchange="handleLogoUpload(event)" />
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetSchoolLogo()">Reset Crest</button>
               </div>
             </div>
 
@@ -677,6 +901,7 @@
           </form>
         </div>
 
+        <!-- Right Column -->
         <div class="stack" style="gap: 16px;">
           <div class="card card-body">
             <h3 style="font-size: 15.5px; font-weight: 800; margin-bottom: 4px;">➕ Register Staff / Teacher / Student</h3>
@@ -686,7 +911,7 @@
               <div class="grid-2">
                 <div class="form-group">
                   <label class="form-label">User ID</label>
-                  <input type="text" id="add-id" class="form-control uppercase" required placeholder="e.g. TCH004" />
+                  <input type="text" id="add-id" class="form-control uppercase" required placeholder="e.g. EMP-102" />
                 </div>
                 <div class="form-group">
                   <label class="form-label">Login Password</label>
@@ -712,9 +937,9 @@
           </div>
 
           <div class="card card-body">
-            <h3 style="font-size: 14.5px; font-weight: 800; margin-bottom: 6px;">🔌 Live Google Sheets Sync (Connected)</h3>
+            <h3 style="font-size: 14.5px; font-weight: 800; margin-bottom: 6px;">🔌 Live Hardware & Google Sheets Sync (Optional)</h3>
             <div class="form-group" style="margin-bottom: 8px;">
-              <input type="url" id="cfg-api-url" class="form-control" placeholder="Paste Google Apps Script Web App URL" />
+              <input type="url" id="cfg-api-url" class="form-control" placeholder="Paste Google Apps Script Web App URL (https://script.google.com/...)" />
             </div>
             <div style="display: flex; gap: 8px;">
               <button type="button" class="btn btn-dark btn-sm" onclick="saveCloudApi()">Connect & Sync</button>
@@ -746,6 +971,7 @@
         </div>
       </div>
 
+      <!-- Full Month Print Center -->
       <div class="card card-body" style="border-color: #bfdbfe;">
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border);">
           <div>
@@ -781,6 +1007,7 @@
         </div>
       </div>
 
+      <!-- Master Table -->
       <div class="card">
         <div class="card-header">
           <div>
@@ -818,7 +1045,7 @@
     <div class="modal-box">
       <div style="padding: 15px 20px; background: #020617; border-bottom: 1px solid #1e293b; display: flex; align-items: center; justify-content: space-between;">
         <div style="display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px;">
-          <span class="pulse-dot"></span> Biometric & RFID Device Simulator (Admin)
+          <span class="pulse-dot"></span> Biometric & RFID Device Simulator
         </div>
         <button type="button" onclick="closePunchModal()" style="background: #1e293b; border: none; color: #cbd5e1; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: 800;">✕</button>
       </div>
@@ -826,7 +1053,7 @@
       <div style="padding: 20px;">
         <div style="background: #020617; border: 1px solid #1e293b; border-radius: 14px; padding: 14px; text-align: center; margin-bottom: 16px;">
           <div id="sim-emoji" style="font-size: 30px; margin-bottom: 4px;">😊</div>
-          <div id="sim-title" style="font-weight: 800; font-size: 14px; color: #38bdf8;">Face Recognition Active</div>
+          <div id="sim-title" style="font-weight: 800; font-size: 14px; color: #f1d279;">Face Recognition Active</div>
           <div id="sim-sub" style="font-size: 11.5px; color: #94a3b8; margin-top: 2px;">Record a test punch for any user</div>
         </div>
 
@@ -869,7 +1096,7 @@
           </div>
         </div>
 
-        <button type="button" class="btn btn-primary btn-block" onclick="executeDevicePunch()" style="margin-top: 6px; padding: 12px;">
+        <button type="button" class="btn btn-gold btn-block" onclick="executeDevicePunch()" style="margin-top: 6px; padding: 12px;">
           ✓ Record Punch
         </button>
       </div>
@@ -905,15 +1132,15 @@
       </div>
       <form onsubmit="submitUserPasswordChange(event)" style="padding: 20px;">
         <div class="form-group">
-          <label class="form-label" data-i18n="curPassLabel">Current Password (বর্তমান পাসওয়ার্ড)</label>
+          <label class="form-label" data-i18n="curPassLabel">Current Password</label>
           <input type="password" id="u-cur-pass" class="form-control" required autocomplete="current-password" placeholder="Enter current password" />
         </div>
         <div class="form-group">
-          <label class="form-label" data-i18n="newPassLabel">New Password (নতুন পাসওয়ার্ড)</label>
+          <label class="form-label" data-i18n="newPassLabel">New Password</label>
           <input type="password" id="u-new-pass" class="form-control" required autocomplete="new-password" placeholder="Enter new password" />
         </div>
         <div class="form-group">
-          <label class="form-label" data-i18n="confPassLabel">Confirm New Password (পুনরায় নতুন পাসওয়ার্ড)</label>
+          <label class="form-label" data-i18n="confPassLabel">Confirm New Password</label>
           <input type="password" id="u-conf-pass" class="form-control" required autocomplete="new-password" placeholder="Re-enter new password" />
         </div>
         <div style="display: flex; gap: 8px; margin-top: 16px;">
@@ -934,7 +1161,7 @@
       <form onsubmit="submitResetMemberPassword(event)" style="padding: 20px;">
         <input type="hidden" id="reset-target-id" />
         <div style="background: var(--primary-soft); border: 1px solid #bfdbfe; padding: 10px 12px; border-radius: 10px; margin-bottom: 14px; font-size: 13px;">
-          Resetting password for: <strong id="reset-target-label" style="color: var(--primary);">TCH001</strong>
+          Resetting password for: <strong id="reset-target-label" style="color: var(--primary);">EMP-101</strong>
         </div>
         <div class="form-group">
           <label class="form-label">New Password</label>
@@ -948,26 +1175,57 @@
     </div>
   </div>
 
+  <!-- Clean Single-Line Footer -->
   <footer class="no-print">
-    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
-      <span><strong id="footer-school-name">NEWCASTLE INTL SCHOOL</strong> — Smart Attendance & Payroll Portal</span>
-      <span data-i18n="developedBy" style="font-weight: 700; color: #0f172a;">Developed by Mahmudul Hasan</span>
-    </div>
+    <span data-i18n="developedBy">Developed by Mahmudul Hasan</span>
   </footer>
 
-  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
   <script>
-    const STORAGE_KEY = 'newcastle_smartbio_fresh_v1';
-    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbzDb8340FrkrBgAvnqmsTb-xb_DOCHapbKSHplKES5C8VFMfdfZ_mQz91u49-OcMcQB/exec';
-    const TODAY_ISO = new Date().toISOString().slice(0, 10);
+    const STORAGE_KEY = 'smartbio_nis_v5';
+    const TODAY_ISO = '2026-12-22';
+    const CURRENT_MONTH = '2026-12';
     let activeUser = null;
     let simMethod = 'FACE';
     let lang = 'en';
 
+    const DEFAULT_SCHOOL_NAME = 'NEWCASTLE INTERNATIONAL SCHOOL';
+    const DEFAULT_SCHOOL_SUBTITLE = 'A House of Creative Education • Japani bazar, Zia soroni, Soniakra, Dhaka-1236';
+
+    const DEFAULT_CREST_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Newcastle International School Crest">
+      <circle cx="100" cy="100" r="95" fill="#0f2447" stroke="#d4af37" stroke-width="5"/>
+      <circle cx="100" cy="100" r="87" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <g fill="#d4af37">
+        <path d="M52 138 C36 116, 36 82, 54 58 C56 68, 52 80, 48 92 C44 106, 46 122, 56 134 Z"/>
+        <path d="M148 138 C164 116, 164 82, 146 58 C144 68, 148 80, 152 92 C156 106, 154 122, 144 134 Z"/>
+        <ellipse cx="44" cy="118" rx="7" ry="3.2" transform="rotate(-38 44 118)"/>
+        <ellipse cx="40" cy="100" rx="7" ry="3.2" transform="rotate(-18 40 100)"/>
+        <ellipse cx="43" cy="82" rx="7" ry="3.2" transform="rotate(8 43 82)"/>
+        <ellipse cx="50" cy="66" rx="7" ry="3.2" transform="rotate(30 50 66)"/>
+        <ellipse cx="156" cy="118" rx="7" ry="3.2" transform="rotate(38 156 118)"/>
+        <ellipse cx="160" cy="100" rx="7" ry="3.2" transform="rotate(18 160 100)"/>
+        <ellipse cx="157" cy="82" rx="7" ry="3.2" transform="rotate(-8 157 82)"/>
+        <ellipse cx="150" cy="66" rx="7" ry="3.2" transform="rotate(-30 150 66)"/>
+      </g>
+      <path d="M62 50 L138 50 L138 96 C138 128, 100 148, 100 148 C100 148, 62 128, 62 96 Z" fill="#163261" stroke="#d4af37" stroke-width="4"/>
+      <path d="M68 56 L132 56 L132 95 C132 122, 100 140, 100 140 C100 140, 68 122, 68 95 Z" fill="#0f2447" stroke="#d4af37" stroke-width="1.2"/>
+      <rect x="96" y="79" width="8" height="22" rx="2" fill="#d4af37"/>
+      <path d="M90 79 L110 79 L106 86 L94 86 Z" fill="#f1c40f"/>
+      <path d="M100 58 C108 66, 109 74, 100 78 C91 74, 92 66, 100 58 Z" fill="#f59e0b"/>
+      <path d="M100 64 C104 69, 104 74, 100 76 C96 74, 96 69, 100 64 Z" fill="#fef08a"/>
+      <path d="M74 106 Q87 101 100 107 L100 129 Q87 123 74 127 Z" fill="#ffffff" stroke="#d4af37" stroke-width="2"/>
+      <path d="M126 106 Q113 101 100 107 L100 129 Q113 123 126 127 Z" fill="#f8fafc" stroke="#d4af37" stroke-width="2"/>
+      <line x1="100" y1="107" x2="100" y2="129" stroke="#0f2447" stroke-width="2"/>
+      <line x1="80" y1="112" x2="94" y2="110" stroke="#0f2447" stroke-width="1.4" opacity="0.6"/>
+      <line x1="80" y1="118" x2="94" y2="116" stroke="#0f2447" stroke-width="1.4" opacity="0.6"/>
+      <line x1="106" y1="110" x2="120" y2="112" stroke="#0f2447" stroke-width="1.4" opacity="0.6"/>
+      <line x1="106" y1="116" x2="120" y2="118" stroke="#0f2447" stroke-width="1.4" opacity="0.6"/>
+      <path d="M40 151 L160 151 L153 163 L160 175 L40 175 L47 163 Z" fill="#d4af37" stroke="#0f2447" stroke-width="2"/>
+      <text x="100" y="166" text-anchor="middle" fill="#0f2447" font-family="Arial, sans-serif" font-weight="900" font-size="11.5" letter-spacing="1.2">NEWCASTLE INT'L</text>
+      <text x="100" y="36" text-anchor="middle" fill="#d4af37" font-family="Georgia, serif" font-weight="700" font-size="10.5" letter-spacing="1.4">EST. OF EXCELLENCE</text>
+    </svg>`;
+
     const DICT = {
       en: {
-        tagline: 'Smart Biometric Attendance & Payroll Portal',
-        schoolSubtitle: 'Biometric Attendance & Payroll Management System',
         logout: 'Logout',
         userLoginTab: '👤 User Login',
         adminLoginTab: '🛡️ Admin Login',
@@ -1007,14 +1265,13 @@
         salTotCutSub: 'Late + Absent cut',
         salNet: 'Net Payable',
         salNetSub: 'Final payable salary',
+        penaltyProgressLabel: 'Late Penalty Progress (Next 1-Day Salary Cut)',
         lateDatesTitle: '⏰ My Late Arrival Dates',
         absentDatesTitle: '📅 My Absent Dates',
         dailyTableTitle: 'My Daily Attendance Log',
         developedBy: 'Developed by Mahmudul Hasan'
       },
       bn: {
-        tagline: 'স্মার্ট বায়োমেট্রিক অ্যাটেনডেন্স ও বেতন পোর্টাল',
-        schoolSubtitle: 'বায়োমেট্রিক অ্যাটেনডেন্স ও বেতন ব্যবস্থাপনা সিস্টেম',
         logout: 'লগআউট',
         userLoginTab: '👤 ইউজার লগইন',
         adminLoginTab: '🛡️ অ্যাডমিন লগইন',
@@ -1054,6 +1311,7 @@
         salTotCutSub: 'দেরি + অনুপস্থিতি কর্তন',
         salNet: 'নিট প্রাপ্য বেতন',
         salNetSub: 'কর্তন বাদে চূড়ান্ত বেতন',
+        penaltyProgressLabel: 'পরবর্তী ১ দিনের বেতন কাটার অগ্রগতি',
         lateDatesTitle: '⏰ যেসব দিন দেরিতে এসেছেন',
         absentDatesTitle: '📅 যেসব দিন অনুপস্থিত ছিলেন',
         dailyTableTitle: 'আমার প্রতিদিনের হাজিরা রিপোর্ট',
@@ -1114,23 +1372,56 @@
     function createInitialDatabase() {
       return {
         settings: {
-          schoolName: 'NEWCASTLE INTL SCHOOL',
-          schoolSubtitle: 'Biometric Attendance & Payroll Management System',
+          schoolName: DEFAULT_SCHOOL_NAME,
+          schoolSubtitle: DEFAULT_SCHOOL_SUBTITLE,
+          schoolLogo: '',
           shiftStart: '09:00',
           graceMinutes: 15,
           lateDaysPerPenalty: 3,
           salaryDivisor: '30',
           deductAbsent: true,
           currency: '৳',
-          apiUrl: DEFAULT_API_URL
+          apiUrl: ''
         },
         users: [
-          { id: 'ADMIN01', password: 'admin123', name: 'Principal / Admin', dept: 'Administration', role: 'ADMIN', monthlySalary: 0 },
-          { id: 'TCH001', password: '1234', name: 'Mahmudul Hasan', dept: 'Staff', role: 'USER', monthlySalary: 25000 },
-          { id: 'TCH002', password: '1234', name: 'Rahim Uddin', dept: 'Staff', role: 'USER', monthlySalary: 18000 },
-          { id: 'TCH003', password: '1234', name: 'Karim Ahmed', dept: 'Staff', role: 'USER', monthlySalary: 15000 }
+          { id: 'ADMIN', password: 'admin123', name: 'Administrator', dept: 'School Administration', role: 'ADMIN', monthlySalary: 0 },
+          { id: 'EMP-101', password: '1234', name: 'Rahim Ahmed', dept: 'Senior Teacher', role: 'USER', monthlySalary: 30000 },
+          { id: 'STU-201', password: '1234', name: 'Nusrat Jahan', dept: 'Assistant Teacher', role: 'USER', monthlySalary: 18000 }
         ],
-        logs: {}
+        logs: {
+          'EMP-101': [
+            { date: '2026-12-01', punchTime: '08:52', method: 'FACE' },
+            { date: '2026-12-02', punchTime: '09:24', method: 'FINGERPRINT' },
+            { date: '2026-12-03', punchTime: '09:04', method: 'RFID' },
+            { date: '2026-12-05', punchTime: '09:32', method: 'FACE' },
+            { date: '2026-12-06', punchTime: null, method: null },
+            { date: '2026-12-07', punchTime: '08:48', method: 'FACE' },
+            { date: '2026-12-08', punchTime: '09:28', method: 'FINGERPRINT' },
+            { date: '2026-12-09', punchTime: '09:41', method: 'RFID' },
+            { date: '2026-12-10', punchTime: '08:58', method: 'FACE' },
+            { date: '2026-12-14', punchTime: '09:01', method: 'FACE' },
+            { date: '2026-12-15', punchTime: '09:06', method: 'FINGERPRINT' },
+            { date: '2026-12-17', punchTime: '08:55', method: 'RFID' },
+            { date: '2026-12-20', punchTime: '09:02', method: 'FACE' },
+            { date: '2026-12-21', punchTime: '08:59', method: 'FINGERPRINT' },
+            { date: '2026-12-22', punchTime: '08:54', method: 'FACE' }
+          ],
+          'STU-201': [
+            { date: '2026-12-01', punchTime: '08:50', method: 'RFID' },
+            { date: '2026-12-02', punchTime: '08:56', method: 'FACE' },
+            { date: '2026-12-03', punchTime: '09:21', method: 'FINGERPRINT' },
+            { date: '2026-12-05', punchTime: '09:05', method: 'RFID' },
+            { date: '2026-12-06', punchTime: '08:47', method: 'FACE' },
+            { date: '2026-12-07', punchTime: '09:26', method: 'FACE' },
+            { date: '2026-12-08', punchTime: '08:59', method: 'RFID' },
+            { date: '2026-12-09', punchTime: '09:01', method: 'FINGERPRINT' },
+            { date: '2026-12-10', punchTime: '08:53', method: 'FACE' },
+            { date: '2026-12-14', punchTime: '08:58', method: 'RFID' },
+            { date: '2026-12-17', punchTime: '08:51', method: 'FACE' },
+            { date: '2026-12-21', punchTime: '09:04', method: 'FINGERPRINT' },
+            { date: '2026-12-22', punchTime: '08:56', method: 'FACE' }
+          ]
+        }
       };
     }
 
@@ -1140,13 +1431,12 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.users) && parsed.settings && parsed.logs) {
-            if (!parsed.settings.apiUrl) parsed.settings.apiUrl = DEFAULT_API_URL;
             return parsed;
           }
         }
       } catch (e) {}
       const fresh = createInitialDatabase();
-      saveDB(fresh);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
       return fresh;
     }
 
@@ -1155,26 +1445,67 @@
       applySchoolBranding();
     }
 
+    function getSchoolLogoHTML(sizePx) {
+      const db = getDB();
+      const custom = db.settings.schoolLogo;
+      if (custom) {
+        return `<img src="${custom}" alt="School Logo" style="width:${sizePx ? sizePx + 'px' : '100%'};height:${sizePx ? sizePx + 'px' : '100%'};object-fit:contain;" />`;
+      }
+      if (sizePx) {
+        return DEFAULT_CREST_SVG.replace('viewBox="0 0 200 200"', `width="${sizePx}" height="${sizePx}" viewBox="0 0 200 200"`);
+      }
+      return DEFAULT_CREST_SVG;
+    }
+
     function applySchoolBranding() {
       const db = getDB();
-      const sName = db.settings.schoolName || 'NEWCASTLE INTL SCHOOL';
-      const sSub = db.settings.schoolSubtitle || 'Biometric Attendance & Payroll Management System';
-      document.title = `${sName} — Attendance & Payroll`;
+      const sName = db.settings.schoolName || DEFAULT_SCHOOL_NAME;
+      const sSub = db.settings.schoolSubtitle || DEFAULT_SCHOOL_SUBTITLE;
+      document.title = `${sName} — SmartBio Attendance & Payroll`;
       document.getElementById('header-school-name').textContent = sName;
-      document.getElementById('front-school-name').textContent = sName;
-      document.getElementById('footer-school-name').textContent = sName;
+      document.getElementById('header-school-sub').textContent = sSub;
       document.getElementById('adm-school-banner').textContent = sName;
-      if (db.settings.schoolSubtitle) {
-        document.getElementById('front-school-address').textContent = sSub;
+
+      const logoHTML = getSchoolLogoHTML();
+      const hdrLogo = document.getElementById('header-school-logo');
+      const frontLogo = document.getElementById('front-school-logo');
+      const previewLogo = document.getElementById('cfg-logo-preview');
+      if (hdrLogo) hdrLogo.innerHTML = logoHTML;
+      if (frontLogo) frontLogo.innerHTML = logoHTML;
+      if (previewLogo) previewLogo.innerHTML = logoHTML;
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select a valid image file (PNG/JPG/WEBP).', 'error');
+        return;
       }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const db = getDB();
+        db.settings.schoolLogo = e.target.result;
+        saveDB(db);
+        showToast('Custom school logo updated!', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetSchoolLogo() {
+      const db = getDB();
+      db.settings.schoolLogo = '';
+      saveDB(db);
+      const fileInput = document.getElementById('cfg-logo-file');
+      if (fileInput) fileInput.value = '';
+      showToast('Restored default academic crest logo.', 'info');
     }
 
     function resetDemoDatabase() {
-      localStorage.removeItem(STORAGE_KEY);
       const fresh = createInitialDatabase();
       saveDB(fresh);
-      showToast('Local cache reset!', 'success');
-      if (activeUser && String(activeUser.role).toUpperCase() === 'ADMIN') {
+      showToast('Demo data reset!', 'success');
+      if (activeUser && activeUser.role === 'ADMIN') {
         renderAdminDashboard();
       }
     }
@@ -1193,17 +1524,14 @@
       const pass = document.getElementById('user-login-pass').value.trim();
 
       const db = getDB();
-      const user = db.users.find(
-        u => String(u.role).toUpperCase() === 'USER' &&
-             String(u.id).trim().toUpperCase() === id &&
-             String(u.password).trim() === pass
-      );
+      const user = db.users.find(u => u.role === 'USER' && u.id.toUpperCase() === id && u.password === pass);
       if (!user) {
-        showToast('Invalid User ID or Password! (e.g. TCH001 / 1234)', 'error');
+        showToast('Invalid User ID or Password!', 'error');
         return;
       }
 
       activeUser = user;
+      document.body.classList.remove('login-mode');
       document.getElementById('view-login').classList.add('hidden');
       document.getElementById('view-admin').classList.add('hidden');
       document.getElementById('view-user').classList.remove('hidden');
@@ -1211,7 +1539,7 @@
       document.getElementById('hdr-punch-btn').classList.add('hidden');
       document.getElementById('hdr-sync-btn').classList.add('hidden');
 
-      document.getElementById('user-month').value = TODAY_ISO.slice(0, 7);
+      document.getElementById('user-month').value = CURRENT_MONTH;
       renderUserDashboard();
       showToast(`Welcome, ${user.name}!`, 'success');
     }
@@ -1222,25 +1550,14 @@
       const pass = document.getElementById('admin-login-pass').value.trim();
 
       const db = getDB();
-      let admin = db.users.find(
-        u => String(u.role).toUpperCase() === 'ADMIN' &&
-             String(u.id).trim().toUpperCase() === id &&
-             String(u.password).trim() === pass
-      );
-
-      // Fallback convenience check for ADMIN / ADMIN01 with default password
-      if (!admin && (id === 'ADMIN' || id === 'ADMIN01') && pass === 'admin123') {
-        admin = db.users.find(u => String(u.role).toUpperCase() === 'ADMIN') || {
-          id: 'ADMIN01', password: 'admin123', name: 'Principal / Admin', dept: 'Administration', role: 'ADMIN', monthlySalary: 0
-        };
-      }
-
+      const admin = db.users.find(u => u.role === 'ADMIN' && u.id.toUpperCase() === id && u.password === pass);
       if (!admin) {
-        showToast('Invalid Admin ID or Password! (ADMIN01 / admin123)', 'error');
+        showToast('Invalid Admin ID or Password!', 'error');
         return;
       }
 
       activeUser = admin;
+      document.body.classList.remove('login-mode');
       document.getElementById('view-login').classList.add('hidden');
       document.getElementById('view-user').classList.add('hidden');
       document.getElementById('view-admin').classList.remove('hidden');
@@ -1250,18 +1567,20 @@
         document.getElementById('hdr-sync-btn').classList.remove('hidden');
       }
 
-      document.getElementById('admin-month').value = TODAY_ISO.slice(0, 7);
+      document.getElementById('admin-month').value = CURRENT_MONTH;
       renderAdminDashboard();
       showToast('Logged in as Administrator', 'success');
     }
 
     function logoutUser() {
       activeUser = null;
+      document.body.classList.add('login-mode');
       document.getElementById('view-user').classList.add('hidden');
       document.getElementById('view-admin').classList.add('hidden');
       document.getElementById('logout-btn').classList.add('hidden');
       document.getElementById('hdr-punch-btn').classList.add('hidden');
       document.getElementById('hdr-sync-btn').classList.add('hidden');
+
       document.getElementById('user-login-pass').value = '';
       document.getElementById('admin-login-pass').value = '';
       document.getElementById('view-login').classList.remove('hidden');
@@ -1271,9 +1590,9 @@
       const db = getDB();
       let records = [...(db.logs[userId] || [])];
       if (monthYM) {
-        records = records.filter(r => String(r.date).startsWith(monthYM));
+        records = records.filter(r => r.date.startsWith(monthYM));
       }
-      records.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      records.sort((a, b) => b.date.localeCompare(a.date));
 
       const startMins = timeToMins(db.settings.shiftStart);
       const cutoffMins = startMins + Number(db.settings.graceMinutes || 0);
@@ -1345,17 +1664,16 @@
 
     function getMethodBadge(m) {
       if (!m) return '<span style="color:#94a3b8;">—</span>';
-      const up = String(m).toUpperCase();
-      if (up.includes('FACE')) return '<span class="badge badge-cyan">😊 Face</span>';
-      if (up.includes('FINGER')) return '<span class="badge badge-emerald">👆 Finger</span>';
-      if (up.includes('RFID') || up.includes('CARD')) return '<span class="badge badge-amber">💳 ID Card</span>';
+      if (m === 'FACE') return '<span class="badge badge-cyan">😊 Face</span>';
+      if (m === 'FINGERPRINT') return '<span class="badge badge-emerald">👆 Finger</span>';
+      if (m === 'RFID') return '<span class="badge badge-amber">💳 ID Card</span>';
       return `<span class="badge badge-indigo">${m}</span>`;
     }
 
     function renderUserDashboard() {
-      if (!activeUser || String(activeUser.role).toUpperCase() !== 'USER') return;
+      if (!activeUser || activeUser.role !== 'USER') return;
       const db = getDB();
-      const monthYM = document.getElementById('user-month').value || TODAY_ISO.slice(0, 7);
+      const monthYM = document.getElementById('user-month').value || CURRENT_MONTH;
       const stats = analyzeAttendance(activeUser.id, monthYM);
       const pay = calculatePayroll(activeUser, stats);
 
@@ -1363,7 +1681,7 @@
       document.getElementById('u-avatar').textContent = initials;
       document.getElementById('u-name').textContent = activeUser.name;
       document.getElementById('u-id').textContent = activeUser.id;
-      document.getElementById('u-dept').textContent = activeUser.dept || 'Staff';
+      document.getElementById('u-dept').textContent = activeUser.dept;
       document.getElementById('u-shift').textContent = `${format12h(db.settings.shiftStart)} (+${db.settings.graceMinutes}m grace)`;
 
       document.getElementById('kpi-work').textContent = stats.workingDays;
@@ -1384,6 +1702,10 @@
       document.getElementById('sal-abssub').textContent = pay.deductAbsent ? `${stats.absentDays} Absent days` : 'Absent cut disabled';
       document.getElementById('sal-totcut').textContent = `-${money(pay.totalDeduction, pay.currency)}`;
       document.getElementById('sal-net').textContent = money(pay.netPayable, pay.currency);
+
+      const barPct = pay.threshold > 0 ? Math.min(100, Math.round((pay.remainderLates / pay.threshold) * 100)) : 0;
+      document.getElementById('sal-bar-fill').style.width = `${barPct}%`;
+      document.getElementById('sal-bar-label').textContent = `${pay.remainderLates} / ${pay.threshold} (${pay.latePenaltyDays} day cut applied)`;
 
       document.getElementById('late-pill').textContent = `${stats.lateList.length} Days`;
       document.getElementById('late-list').innerHTML = stats.lateList.length === 0
@@ -1455,10 +1777,10 @@
     }
 
     function renderAdminDashboard() {
-      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
+      if (!activeUser || activeUser.role !== 'ADMIN') return;
       const db = getDB();
-      document.getElementById('cfg-school-name').value = db.settings.schoolName || 'NEWCASTLE INTL SCHOOL';
-      document.getElementById('cfg-school-sub').value = db.settings.schoolSubtitle || '';
+      document.getElementById('cfg-school-name').value = db.settings.schoolName || DEFAULT_SCHOOL_NAME;
+      document.getElementById('cfg-school-sub').value = db.settings.schoolSubtitle || DEFAULT_SCHOOL_SUBTITLE;
       document.getElementById('cfg-start').value = db.settings.shiftStart;
       document.getElementById('cfg-grace').value = db.settings.graceMinutes;
       document.getElementById('cfg-late-cut').value = db.settings.lateDaysPerPenalty;
@@ -1468,12 +1790,12 @@
       document.getElementById('cfg-api-url').value = db.settings.apiUrl || '';
       document.getElementById('admin-rule-lbl').textContent = `${db.settings.lateDaysPerPenalty} Lates = 1 Day Cut`;
 
-      const monthYM = document.getElementById('admin-month').value || TODAY_ISO.slice(0, 7);
-      const members = db.users.filter(u => String(u.role).toUpperCase() === 'USER');
+      const monthYM = document.getElementById('admin-month').value || CURRENT_MONTH;
+      const members = db.users.filter(u => u.role === 'USER');
 
       const sel = document.getElementById('admin-print-user');
       const prev = sel.value;
-      sel.innerHTML = members.map(m => `<option value="${m.id}">${m.id} — ${m.name} (${m.dept || 'Staff'})</option>`).join('');
+      sel.innerHTML = members.map(m => `<option value="${m.id}">${m.id} — ${m.name} (${m.dept})</option>`).join('');
       if (prev && members.some(m => m.id === prev)) sel.value = prev;
 
       document.getElementById('admin-tbody').innerHTML = members.map(m => {
@@ -1487,7 +1809,7 @@
             </td>
             <td>
               <div style="font-weight:700;">${m.name}</div>
-              <div style="font-size:11.5px; color:var(--text-muted);">${m.dept || 'Staff'}</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">${m.dept}</div>
             </td>
             <td>
               <div style="display:flex; align-items:center; gap:4px;">
@@ -1500,7 +1822,7 @@
             <td style="color:var(--rose); font-weight:700;">-${money(pay.totalDeduction, pay.currency)}</td>
             <td style="color:var(--emerald); font-weight:800;">${money(pay.netPayable, pay.currency)}</td>
             <td style="text-align:right; white-space:nowrap;">
-              <button type="button" class="btn btn-amber-soft btn-sm" onclick="openResetMemberPassModal('${m.id}')" title="Reset User Password">🔑 Pass</button>
+              <button type="button" class="btn btn-amber-soft btn-sm" onclick="openResetMemberPassModal('${m.id}')">🔑 Pass</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="printSingleMemberById('${m.id}')">Print</button>
               <button type="button" class="btn btn-rose-soft btn-sm" onclick="removeMember('${m.id}')">✕</button>
             </td>
@@ -1510,7 +1832,7 @@
     }
 
     function openChangePasswordModal() {
-      if (!activeUser || String(activeUser.role).toUpperCase() !== 'USER') return;
+      if (!activeUser || activeUser.role !== 'USER') return;
       document.getElementById('u-cur-pass').value = '';
       document.getElementById('u-new-pass').value = '';
       document.getElementById('u-conf-pass').value = '';
@@ -1521,32 +1843,35 @@
       document.getElementById('modal-change-pass').classList.add('hidden');
     }
 
-    function syncPasswordToCloud(userId, newPassword) {
+    function syncUserPasswordToCloud(userObj) {
       const db = getDB();
       if (!db.settings.apiUrl) return;
       fetch(db.settings.apiUrl, {
         method: 'POST',
         body: JSON.stringify({
-          action: 'updatePassword',
-          UserID: userId,
-          NewPassword: newPassword
+          action: 'saveUser',
+          userId: userObj.id,
+          password: userObj.password,
+          name: userObj.name,
+          role: userObj.role,
+          salary: userObj.monthlySalary || 0
         })
       }).catch(() => {});
     }
 
     function submitUserPasswordChange(e) {
       e.preventDefault();
-      if (!activeUser || String(activeUser.role).toUpperCase() !== 'USER') return;
+      if (!activeUser || activeUser.role !== 'USER') return;
 
       const curPass = document.getElementById('u-cur-pass').value.trim();
       const newPass = document.getElementById('u-new-pass').value.trim();
       const confPass = document.getElementById('u-conf-pass').value.trim();
 
       const db = getDB();
-      const userRecord = db.users.find(u => u.id === activeUser.id && String(u.role).toUpperCase() === 'USER');
+      const userRecord = db.users.find(u => u.id === activeUser.id && u.role === 'USER');
       if (!userRecord) return;
 
-      if (curPass !== String(userRecord.password)) {
+      if (curPass !== userRecord.password) {
         showToast(lang === 'bn' ? 'বর্তমান পাসওয়ার্ড সঠিক নয়!' : 'Current password is incorrect!', 'error');
         return;
       }
@@ -1562,7 +1887,7 @@
       userRecord.password = newPass;
       activeUser.password = newPass;
       saveDB(db);
-      syncPasswordToCloud(userRecord.id, newPass);
+      syncUserPasswordToCloud(userRecord);
 
       closeChangePasswordModal();
       showToast(lang === 'bn' ? 'পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!' : 'Password changed successfully!', 'success');
@@ -1570,17 +1895,17 @@
 
     function submitAdminPasswordChange(e) {
       e.preventDefault();
-      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
+      if (!activeUser || activeUser.role !== 'ADMIN') return;
 
       const curPass = document.getElementById('adm-cur-pass').value.trim();
       const newPass = document.getElementById('adm-new-pass').value.trim();
       const confPass = document.getElementById('adm-conf-pass').value.trim();
 
       const db = getDB();
-      const adminRecord = db.users.find(u => u.id === activeUser.id && String(u.role).toUpperCase() === 'ADMIN');
+      const adminRecord = db.users.find(u => u.id === activeUser.id && u.role === 'ADMIN');
       if (!adminRecord) return;
 
-      if (curPass !== String(adminRecord.password)) {
+      if (curPass !== adminRecord.password) {
         showToast('Current Admin password is incorrect!', 'error');
         return;
       }
@@ -1596,16 +1921,16 @@
       adminRecord.password = newPass;
       activeUser.password = newPass;
       saveDB(db);
-      syncPasswordToCloud(adminRecord.id, newPass);
+      syncUserPasswordToCloud(adminRecord);
 
       e.target.reset();
       showToast('Admin password updated successfully!', 'success');
     }
 
     function openResetMemberPassModal(userId) {
-      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
+      if (!activeUser || activeUser.role !== 'ADMIN') return;
       const db = getDB();
-      const target = db.users.find(u => u.id === userId && String(u.role).toUpperCase() === 'USER');
+      const target = db.users.find(u => u.id === userId && u.role === 'USER');
       if (!target) return;
 
       document.getElementById('reset-target-id').value = target.id;
@@ -1620,7 +1945,7 @@
 
     function submitResetMemberPassword(e) {
       e.preventDefault();
-      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
+      if (!activeUser || activeUser.role !== 'ADMIN') return;
 
       const targetId = document.getElementById('reset-target-id').value;
       const newPass = document.getElementById('reset-new-pass').value.trim();
@@ -1630,12 +1955,12 @@
       }
 
       const db = getDB();
-      const target = db.users.find(u => u.id === targetId && String(u.role).toUpperCase() === 'USER');
+      const target = db.users.find(u => u.id === targetId && u.role === 'USER');
       if (!target) return;
 
       target.password = newPass;
       saveDB(db);
-      syncPasswordToCloud(target.id, newPass);
+      syncUserPasswordToCloud(target);
 
       closeResetMemberPassModal();
       renderAdminDashboard();
@@ -1645,8 +1970,8 @@
     function saveAdminSettings(e) {
       e.preventDefault();
       const db = getDB();
-      db.settings.schoolName = document.getElementById('cfg-school-name').value.trim() || 'NEWCASTLE INTL SCHOOL';
-      db.settings.schoolSubtitle = document.getElementById('cfg-school-sub').value.trim();
+      db.settings.schoolName = document.getElementById('cfg-school-name').value.trim() || DEFAULT_SCHOOL_NAME;
+      db.settings.schoolSubtitle = document.getElementById('cfg-school-sub').value.trim() || DEFAULT_SCHOOL_SUBTITLE;
       db.settings.shiftStart = document.getElementById('cfg-start').value;
       db.settings.graceMinutes = Number(document.getElementById('cfg-grace').value);
       db.settings.lateDaysPerPenalty = Math.max(1, Number(document.getElementById('cfg-late-cut').value) || 3);
@@ -1654,22 +1979,6 @@
       db.settings.deductAbsent = document.getElementById('cfg-deduct-abs').checked;
       db.settings.currency = document.getElementById('cfg-currency').value.trim() || '৳';
       saveDB(db);
-
-      if (db.settings.apiUrl) {
-        fetch(db.settings.apiUrl, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'updateSettings',
-            ShiftStart: db.settings.shiftStart,
-            GraceMinutes: db.settings.graceMinutes,
-            LateCutThreshold: db.settings.lateDaysPerPenalty,
-            DeductAbsent: db.settings.deductAbsent,
-            DivisorDays: db.settings.salaryDivisor,
-            Currency: db.settings.currency
-          })
-        }).catch(() => {});
-      }
-
       renderAdminDashboard();
       showToast('School & Payroll settings updated!', 'success');
     }
@@ -1693,29 +2002,18 @@
       const monthlySalary = Math.max(0, Number(document.getElementById('add-salary').value) || 0);
 
       const db = getDB();
-      if (db.users.some(u => String(u.id).toUpperCase() === id)) {
+      if (db.users.some(u => u.id.toUpperCase() === id)) {
         showToast(`User ID "${id}" already exists!`, 'error');
         return;
       }
 
       db.users.push({ id, password, name, dept, role: 'USER', monthlySalary });
-      if (!db.logs[id]) db.logs[id] = [];
+      db.logs[id] = [
+        { date: '2026-12-20', punchTime: '08:52', method: 'FACE' },
+        { date: '2026-12-21', punchTime: '09:24', method: 'FINGERPRINT' },
+        { date: TODAY_ISO, punchTime: '08:59', method: 'RFID' }
+      ];
       saveDB(db);
-
-      if (db.settings.apiUrl) {
-        fetch(db.settings.apiUrl, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'addUser',
-            UserID: id,
-            Password: password,
-            Name: name,
-            Role: 'User',
-            Salary: monthlySalary
-          })
-        }).catch(() => {});
-      }
-
       e.target.reset();
       document.getElementById('add-salary').value = 25000;
       renderAdminDashboard();
@@ -1738,7 +2036,7 @@
       saveDB(db);
       if (url) {
         document.getElementById('hdr-sync-btn').classList.remove('hidden');
-        await syncFromCloud(true);
+        await syncFromCloud();
       } else {
         document.getElementById('hdr-sync-btn').classList.add('hidden');
       }
@@ -1753,66 +2051,35 @@
       showToast('Switched to offline mode.', 'info');
     }
 
-    async function syncFromCloud(showMsg = false) {
+    async function syncFromCloud() {
       const db = getDB();
-      const apiUrl = db.settings.apiUrl || DEFAULT_API_URL;
-      if (!apiUrl) return;
+      if (!db.settings.apiUrl) return;
       try {
-        if (showMsg) showToast('Syncing with Google Sheet...', 'info');
-        const res = await fetch(`${apiUrl}?action=getAll`);
+        showToast('Syncing with cloud...', 'info');
+        const res = await fetch(`${db.settings.apiUrl}?action=sync`);
         const data = await res.json();
         if (data.status === 'success') {
-          if (Array.isArray(data.users) && data.users.length > 0) {
-            db.users = data.users.map(u => ({
-              id: String(u.UserID || '').trim().toUpperCase(),
-              password: String(u.Password ?? ''),
-              name: String(u.Name || ''),
-              dept: String(u.Role || '').toUpperCase() === 'ADMIN' ? 'Administration' : 'Staff',
-              role: String(u.Role || 'USER').toUpperCase() === 'ADMIN' ? 'ADMIN' : 'USER',
-              monthlySalary: Number(u.Salary) || 0
-            })).filter(u => u.id);
-          }
-
           if (Array.isArray(data.logs)) {
             const grouped = {};
             data.logs.forEach(l => {
-              const uid = String(l.UserID || '').trim().toUpperCase();
-              if (!uid) return;
-              if (!grouped[uid]) grouped[uid] = [];
-              grouped[uid].push({
-                date: String(l.Date || ''),
-                punchTime: l.Time ? String(l.Time) : null,
-                method: l.Method ? String(l.Method).toUpperCase() : null
-              });
+              if (!grouped[l.userId]) grouped[l.userId] = [];
+              grouped[l.userId].push({ date: l.date, punchTime: l.time, method: l.method });
             });
             db.logs = grouped;
           }
-
-          if (data.settings && data.settings.ShiftStart) {
-            db.settings.shiftStart = String(data.settings.ShiftStart);
-            db.settings.graceMinutes = Number(data.settings.GraceMinutes) || 15;
-            db.settings.lateDaysPerPenalty = Number(data.settings.LateCutThreshold) || 3;
-            db.settings.deductAbsent = String(data.settings.DeductAbsent).toUpperCase() === 'TRUE';
-            db.settings.salaryDivisor = String(data.settings.DivisorDays || '30');
-            db.settings.currency = String(data.settings.Currency || '৳');
-          }
-
           saveDB(db);
-          if (activeUser) {
-            if (String(activeUser.role).toUpperCase() === 'ADMIN') renderAdminDashboard();
-            else renderUserDashboard();
-          }
-          if (showMsg) showToast('Google Sheet synced successfully!', 'success');
+          renderAdminDashboard();
+          showToast('Cloud sync complete!', 'success');
         }
       } catch (err) {
-        if (showMsg) showToast('Cloud sync failed. Using local cache.', 'error');
+        showToast('Cloud sync failed. Verify Web App URL.', 'error');
       }
     }
 
     function openPunchModal() {
-      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
+      if (!activeUser || activeUser.role !== 'ADMIN') return;
       const db = getDB();
-      const members = db.users.filter(u => String(u.role).toUpperCase() === 'USER');
+      const members = db.users.filter(u => u.role === 'USER');
       document.getElementById('sim-user').innerHTML = members.map(m => `<option value="${m.id}">${m.id} — ${m.name}</option>`).join('');
       document.getElementById('sim-date').value = TODAY_ISO;
       selectSimMethod('FACE');
@@ -1838,7 +2105,7 @@
     }
 
     function executeDevicePunch() {
-      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
+      if (!activeUser || activeUser.role !== 'ADMIN') return;
       const userId = document.getElementById('sim-user').value;
       const dateStr = document.getElementById('sim-date').value;
       const timeStr = document.getElementById('sim-time').value;
@@ -1860,20 +2127,6 @@
       }
       saveDB(db);
 
-      if (db.settings.apiUrl) {
-        fetch(db.settings.apiUrl, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'addLog',
-            Date: dateStr,
-            UserID: userId,
-            Name: user ? user.name : userId,
-            Time: timeStr,
-            Method: simMethod
-          })
-        }).catch(() => {});
-      }
-
       const startMins = timeToMins(db.settings.shiftStart);
       const cutoffMins = startMins + Number(db.settings.graceMinutes || 0);
       const pMins = timeToMins(timeStr);
@@ -1891,16 +2144,18 @@
 
     function buildIndividualPrintHTML(user, monthYM) {
       const db = getDB();
-      const schoolName = db.settings.schoolName || 'NEWCASTLE INTL SCHOOL';
+      const schoolName = db.settings.schoolName || DEFAULT_SCHOOL_NAME;
+      const schoolSub = db.settings.schoolSubtitle || DEFAULT_SCHOOL_SUBTITLE;
+      const logoHTML = getSchoolLogoHTML(58);
       const stats = analyzeAttendance(user.id, monthYM);
       const pay = calculatePayroll(user, stats);
-      const chron = [...stats.rows].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      const chron = [...stats.rows].sort((a, b) => a.date.localeCompare(b.date));
 
       const rowsHTML = chron.length === 0
         ? `<tr><td colspan="6" style="text-align:center; padding:18px;">No records for ${formatMonthNice(monthYM)}.</td></tr>`
         : chron.map((r, i) => {
             const { dateStr, dayStr } = formatDateNice(r.date);
-            const mLabel = r.method === 'FACE' ? 'Face Unlock' : r.method === 'FINGERPRINT' ? 'Fingerprint' : r.method === 'RFID' ? 'ID Card' : (r.method || '—');
+            const mLabel = r.method === 'FACE' ? 'Face Unlock' : r.method === 'FINGERPRINT' ? 'Fingerprint' : r.method === 'RFID' ? 'ID Card' : '—';
             const stLabel = r.status === 'ON_TIME' ? 'Present (On-Time)' : r.status === 'LATE' ? 'Present (Late)' : 'Absent';
             const stColor = r.status === 'ABSENT' ? '#be123c' : r.status === 'LATE' ? '#b45309' : '#047857';
             const lateCol = r.status === 'LATE' ? `+${r.lateMinutes} mins` : r.status === 'ON_TIME' ? '0 mins' : '—';
@@ -1918,10 +2173,14 @@
 
       return `
         <div>
-          <div style="border-bottom: 2px solid #0f172a; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start;">
-            <div>
-              <h1 style="font-size: 20px; font-weight: 800; text-transform: uppercase;">${schoolName}</h1>
-              <div style="font-size: 12px; font-weight: 700; color: #334155;">Monthly Attendance & Payroll Statement</div>
+          <div style="border-bottom: 2px solid #0f2447; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 60px; height: 60px; border-radius: 50%; border: 2px solid #d4af37; padding: 2px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">${logoHTML}</div>
+              <div>
+                <h1 style="font-size: 18px; font-weight: 800; text-transform: uppercase; color: #0f2447;">${schoolName}</h1>
+                <div style="font-size: 10.5px; color: #475569;">${schoolSub}</div>
+                <div style="font-size: 11.5px; font-weight: 700; color: #1e40af; margin-top: 2px;">Monthly Attendance & Payroll Statement</div>
+              </div>
             </div>
             <div style="text-align: right;">
               <div style="font-size: 14px; font-weight: 800; color: #1e40af;">${formatMonthNice(monthYM)}</div>
@@ -1932,7 +2191,7 @@
           <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px; margin-top: 12px; font-size: 12px;">
             <div><span style="color:#64748b; display:block; font-size:10px;">NAME</span><strong>${user.name}</strong></div>
             <div><span style="color:#64748b; display:block; font-size:10px;">ID NO.</span><strong>${user.id}</strong></div>
-            <div><span style="color:#64748b; display:block; font-size:10px;">DESIGNATION</span><strong>${user.dept || 'Staff'}</strong></div>
+            <div><span style="color:#64748b; display:block; font-size:10px;">DESIGNATION</span><strong>${user.dept}</strong></div>
             <div><span style="color:#64748b; display:block; font-size:10px;">SHIFT</span><strong>${format12h(db.settings.shiftStart)} (+${db.settings.graceMinutes}m)</strong></div>
           </div>
 
@@ -1984,8 +2243,10 @@
 
     function buildMasterPrintHTML(monthYM) {
       const db = getDB();
-      const schoolName = db.settings.schoolName || 'NEWCASTLE INTL SCHOOL';
-      const members = db.users.filter(u => String(u.role).toUpperCase() === 'USER');
+      const schoolName = db.settings.schoolName || DEFAULT_SCHOOL_NAME;
+      const schoolSub = db.settings.schoolSubtitle || DEFAULT_SCHOOL_SUBTITLE;
+      const logoHTML = getSchoolLogoHTML(56);
+      const members = db.users.filter(u => u.role === 'USER');
       const rowsHTML = members.map((m, i) => {
         const s = analyzeAttendance(m.id, monthYM);
         const pay = calculatePayroll(m, s);
@@ -2007,10 +2268,14 @@
 
       return `
         <div>
-          <div style="border-bottom: 2px solid #0f172a; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start;">
-            <div>
-              <h1 style="font-size: 19px; font-weight: 800; text-transform: uppercase;">${schoolName}</h1>
-              <div style="font-size: 12px; color: #334155; font-weight: 700;">Master Monthly Attendance & Payroll Summary (${db.settings.lateDaysPerPenalty} Late Days = 1 Day Cut)</div>
+          <div style="border-bottom: 2px solid #0f2447; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 58px; height: 58px; border-radius: 50%; border: 2px solid #d4af37; padding: 2px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">${logoHTML}</div>
+              <div>
+                <h1 style="font-size: 18px; font-weight: 800; text-transform: uppercase; color: #0f2447;">${schoolName}</h1>
+                <div style="font-size: 10.5px; color: #475569;">${schoolSub}</div>
+                <div style="font-size: 11.5px; color: #1e40af; font-weight: 700; margin-top: 2px;">Master Monthly Attendance & Payroll Summary (${db.settings.lateDaysPerPenalty} Late Days = 1 Day Cut)</div>
+              </div>
             </div>
             <div style="text-align: right;">
               <div style="font-size: 14px; font-weight: 800; color: #1e40af;">${formatMonthNice(monthYM)}</div>
@@ -2046,31 +2311,31 @@
     }
 
     function openUserPrintModal() {
-      if (!activeUser || String(activeUser.role).toUpperCase() !== 'USER') return;
-      const monthYM = document.getElementById('user-month').value || TODAY_ISO.slice(0, 7);
+      if (!activeUser || activeUser.role !== 'USER') return;
+      const monthYM = document.getElementById('user-month').value || CURRENT_MONTH;
       document.getElementById('print-sheet-area').innerHTML = buildIndividualPrintHTML(activeUser, monthYM);
       document.getElementById('modal-print').classList.remove('hidden');
     }
 
     function openAdminMasterPrint() {
-      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
-      const monthYM = document.getElementById('admin-month').value || TODAY_ISO.slice(0, 7);
+      if (!activeUser || activeUser.role !== 'ADMIN') return;
+      const monthYM = document.getElementById('admin-month').value || CURRENT_MONTH;
       document.getElementById('print-sheet-area').innerHTML = buildMasterPrintHTML(monthYM);
       document.getElementById('modal-print').classList.remove('hidden');
     }
 
     function openAdminIndividualPrint() {
-      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
-      const monthYM = document.getElementById('admin-month').value || TODAY_ISO.slice(0, 7);
+      if (!activeUser || activeUser.role !== 'ADMIN') return;
+      const monthYM = document.getElementById('admin-month').value || CURRENT_MONTH;
       const userId = document.getElementById('admin-print-user').value;
       printSingleMemberById(userId, monthYM);
     }
 
     function printSingleMemberById(userId, monthYM) {
-      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
+      if (!activeUser || activeUser.role !== 'ADMIN') return;
       const db = getDB();
-      const ym = monthYM || document.getElementById('admin-month').value || TODAY_ISO.slice(0, 7);
-      const target = db.users.find(u => u.id === userId && String(u.role).toUpperCase() === 'USER');
+      const ym = monthYM || document.getElementById('admin-month').value || CURRENT_MONTH;
+      const target = db.users.find(u => u.id === userId && u.role === 'USER');
       if (!target) return;
       document.getElementById('print-sheet-area').innerHTML = buildIndividualPrintHTML(target, ym);
       document.getElementById('modal-print').classList.remove('hidden');
@@ -2094,8 +2359,8 @@
     }
 
     function exportUserCSV() {
-      if (!activeUser || String(activeUser.role).toUpperCase() !== 'USER') return;
-      const monthYM = document.getElementById('user-month').value || TODAY_ISO.slice(0, 7);
+      if (!activeUser || activeUser.role !== 'USER') return;
+      const monthYM = document.getElementById('user-month').value || CURRENT_MONTH;
       const stats = analyzeAttendance(activeUser.id, monthYM);
       const rows = [['Date', 'Punch Time', 'Method', 'Status', 'Late Minutes']];
       stats.rows.forEach(r => rows.push([r.date, r.punchTime || 'N/A', r.method || 'NONE', r.status, r.lateMinutes]));
@@ -2104,23 +2369,23 @@
     }
 
     function exportAllCSV() {
-      if (!activeUser || String(activeUser.role).toUpperCase() !== 'ADMIN') return;
+      if (!activeUser || activeUser.role !== 'ADMIN') return;
       const db = getDB();
-      const monthYM = document.getElementById('admin-month').value || TODAY_ISO.slice(0, 7);
+      const monthYM = document.getElementById('admin-month').value || CURRENT_MONTH;
       const rows = [['ID', 'Name', 'Designation', 'Month', 'Working', 'Present', 'Absent', 'Late Days', 'Penalty Days Cut', 'Base Salary', 'Total Deduction', 'Net Payable']];
-      db.users.filter(u => String(u.role).toUpperCase() === 'USER').forEach(u => {
+      db.users.filter(u => u.role === 'USER').forEach(u => {
         const s = analyzeAttendance(u.id, monthYM);
         const pay = calculatePayroll(u, s);
-        rows.push([u.id, u.name, u.dept || 'Staff', monthYM, s.workingDays, s.presentDays, s.absentDays, s.lateDays, pay.latePenaltyDays, pay.baseSalary, pay.totalDeduction, pay.netPayable]);
+        rows.push([u.id, u.name, u.dept, monthYM, s.workingDays, s.presentDays, s.absentDays, s.lateDays, pay.latePenaltyDays, pay.baseSalary, pay.totalDeduction, pay.netPayable]);
       });
       triggerCSVDownload(`Master_Payroll_${monthYM}.csv`, rows);
       showToast(`Downloaded Master Payroll CSV for ${monthYM}`, 'success');
     }
 
-    // Boot & Auto-Sync from Google Sheet
+    // Boot
     getDB();
     applySchoolBranding();
-    syncFromCloud(false);
   </script>
 </body>
 </html>
+```
