@@ -552,10 +552,11 @@
         <button type="button" class="btn btn-outline btn-block" onclick="switchLoginMode('SIGNUP')">New here? Sign up</button>
         </form>
 
-        <form id="form-signup" class="hidden" onsubmit="submitSignup(event)"><div class="form-group"><label class="form-label">Full name</label><input type="text" id="s-name" class="form-control" required></div><div class="form-group"><label class="form-label">Password (at least 4 characters)</label><input type="password" id="s-pass" class="form-control" required minlength="4"></div><div class="form-group"><label class="form-label">Post (your ID is created automatically)</label><select id="s-dept" class="form-control" required><option value="">Select your post</option><option>Principal</option><option>Teacher</option><option>Staff</option><option>Front Desk</option></select></div><div class="form-group"><label class="form-label">Mobile number</label><input type="tel" id="s-phone" class="form-control" required></div><div class="form-group"><label class="form-label">Email</label><input type="email" id="s-email" class="form-control" ></div><div class="form-group"><label class="form-label">Father's name</label><input type="text" id="s-father" class="form-control" required></div><div class="form-group"><label class="form-label">Mother's name</label><input type="text" id="s-mother" class="form-control" required></div><div class="form-group"><label class="form-label">Date of birth</label><input type="date" id="s-dob" class="form-control" required></div><div class="form-group"><label class="form-label">NID / Birth registration number</label><input type="text" id="s-nid" class="form-control" required></div><div class="form-group"><label class="form-label">Blood group</label><input type="text" id="s-blood" class="form-control" ></div><div class="form-group"><label class="form-label">Address</label><input type="text" id="s-address" class="form-control" required></div><div class="form-group"><label class="form-label">Emergency contact number</label><input type="tel" id="s-emergency" class="form-control" required></div><div class="form-group"><label class="form-label">Joining date</label><input type="date" id="s-join" class="form-control" required></div><div class="form-group"><label class="form-label">Live photo</label>
+        <form id="form-signup" class="hidden" onsubmit="submitSignup(event)"><div class="form-group"><label class="form-label">Full name</label><input type="text" id="s-name" class="form-control" required></div><div class="form-group"><label class="form-label">Password (at least 4 characters)</label><input type="password" id="s-pass" class="form-control" required minlength="4"></div><div class="form-group"><label class="form-label">Post (your ID is created automatically)</label><select id="s-dept" class="form-control" required onchange="toggleLevel()"><option value="">Select your post</option><option>Morning Shift</option><option>Day Shift</option><option>High School</option><option>Staff</option><option>Front Desk</option><option>Security Guard</option></select></div><div class="form-group hidden" id="level-box"><label class="form-label" id="level-label">Teacher level</label><select id="s-level" class="form-control"><option value="">Select level</option><option>Senior Teacher</option><option>Assistant Teacher</option></select></div><div class="form-group"><label class="form-label">Mobile number</label><input type="tel" id="s-phone" class="form-control" required></div><div class="form-group"><label class="form-label">Email</label><input type="email" id="s-email" class="form-control" ></div><div class="form-group"><label class="form-label">Father's name</label><input type="text" id="s-father" class="form-control" required></div><div class="form-group"><label class="form-label">Mother's name</label><input type="text" id="s-mother" class="form-control" required></div><div class="form-group"><label class="form-label">Date of birth</label><input type="date" id="s-dob" class="form-control" required></div><div class="form-group"><label class="form-label">NID / Birth registration number</label><input type="text" id="s-nid" class="form-control" required></div><div class="form-group"><label class="form-label">Blood group</label><input type="text" id="s-blood" class="form-control" ></div><div class="form-group"><label class="form-label">Address</label><input type="text" id="s-address" class="form-control" required></div><div class="form-group"><label class="form-label">Emergency contact number</label><input type="tel" id="s-emergency" class="form-control" required></div><div class="form-group"><label class="form-label">Joining date</label><input type="date" id="s-join" class="form-control" required></div><div class="form-group"><label class="form-label">Photo</label>
 <video id="cam" autoplay playsinline muted class="hidden" style="width:100%;border-radius:12px;transform:scaleX(-1)"></video>
 <img id="shot" class="hidden" alt="Your photo" style="width:100%;border-radius:12px">
-<button type="button" id="cam-btn" class="btn btn-dark btn-block" onclick="camAction()">Start camera</button></div>
+<button type="button" id="cam-btn" class="btn btn-dark btn-block" onclick="camAction()">Start camera</button>
+<label class="btn btn-outline btn-block" style="margin-top:8px;cursor:pointer">Upload photo<input type="file" accept="image/*" hidden onchange="uploadPhoto(this)"></label></div>
 <button type="submit" class="btn btn-primary btn-block">Send to admin</button>
 <button type="button" class="btn btn-outline btn-block" style="margin-top:8px" onclick="switchLoginMode('USER')">Back to login</button></form>
 <!-- ADMIN LOGIN FORM -->
@@ -2148,7 +2149,7 @@
     };
     async function submitSignup(e) {
       e.preventDefault();
-      if (!photoData) return showToast('Take a live photo first.', 'error');
+      if (!photoData) return showToast('Take or upload a photo first.', 'error');
       const post = $('s-dept').value, id = nextId(post);
       const hash = await hashPw($('s-pass').value.trim(), id);
       const db = getDB();
@@ -2347,16 +2348,17 @@
     let sending = false;
     submitSignup = async function (e) {
       e.preventDefault();
-      if (!photoData) return showToast('Take a live photo first.', 'error');
+      if (!photoData) return showToast('Take or upload a photo first.', 'error');
       if (sending) return;
       sending = true;
       const form = e.target;
       try {
-        const { id } = await api({ action: 'reserve', post: $('s-dept').value });
+        const { id } = await api({ action: 'reserve', post: $('s-dept').value, join: $('s-join').value });
         const user = { id, photo: photoData, password: await hashPw($('s-pass').value.trim(), id) };
         Object.keys(FIELDS).forEach(k => user[k] = clean($('s-' + k).value));
+        if ($('s-level').required) user.dept += ' - ' + $('s-level').value;
         await api({ action: 'signup', user });
-        form.reset(); photoData = ''; $('shot').classList.add('hidden');
+        form.reset(); toggleLevel(); photoData = ''; $('shot').classList.add('hidden');
         switchLoginMode('USER');
         $('user-login-id').value = id;
         alert('Application submitted.\n\nYour ID is ' + id + '\nWrite it down. You can log in after admin approval.');
@@ -2413,13 +2415,62 @@
       }
       const open = [...box.querySelectorAll('details')].map(d => d.open);
       box.innerHTML = `<h3 style="grid-column:1/-1">Today: ${TODAY_ISO}${off ? ' (Holiday)' : ''}</h3>`
-        + card('Principal', count('Principal'), '#7c3aed') + card('Teachers', count('Teacher'), '#2563eb')
+        + SHIFTS.map(sh => card(`${sh}<br>Senior ${count(sh + ' - Senior Teacher')}, Assistant ${count(sh + ' - Assistant Teacher')}`, list.filter(u => String(u.dept).startsWith(sh)).length, '#7c3aed')).join('')
         + card('Staff', count('Staff'), '#0891b2') + card('Front Desk', count('Front Desk'), '#d4af37')
-        + card('Present today', present.length, '#16a34a') + card('Absent / not in yet', absent.length, '#dc2626')
+        + card('Security Guard', list.filter(u => String(u.dept).startsWith('Security Guard')).length, '#475569') + card('Present today', present.length, '#16a34a') + card('Absent / not in yet', absent.length, '#dc2626')
         + card('Late today', late.length, '#ea580c') + card('Total monthly salary', '৳' + total.toLocaleString('en-IN'), '#0f2447')
+        + [...SHIFTS, 'Others'].map(sh => `<button type="button" class="btn btn-primary" style="grid-column:1/-1" onclick="exportShiftSalary('${sh}')">Download ${sh} salary sheet</button>`).join('')
         + names('Who is absent', absent) + names('Who is late', late);
       box.querySelectorAll('details').forEach((d, i) => d.open = !!open[i]);
     };
+
+    const SHIFTS = ['Morning Shift', 'Day Shift', 'High School'];
+    function toggleLevel() {
+      const post = $('s-dept').value, guard = post === 'Security Guard';
+      const show = guard || SHIFTS.includes(post);
+      $('level-label').textContent = guard ? 'Shift' : 'Teacher level';
+      $('s-level').innerHTML = [''].concat(guard ? ['Morning Shift', 'Day Shift'] : ['Senior Teacher', 'Assistant Teacher']).map(v => `<option value="${v}">${v || 'Select'}</option>`).join('');
+      $('level-box').classList.toggle('hidden', !show);
+      $('s-level').required = show;
+    }
+
+    function exportShiftSalary(shift) {
+      if (!activeUser || activeUser.role !== 'ADMIN') return;
+      const month = $('admin-month').value || TODAY_ISO.slice(0, 7);
+      const list = getDB().users.filter(u => u.role === 'USER' && (shift === 'Others' ? !SHIFTS.some(x => String(u.dept).startsWith(x)) : String(u.dept).startsWith(shift)));
+      if (!list.length) return showToast(`No one in ${shift} yet`, 'info');
+      const rows = [['Newcastle International School'], [`${shift} salary sheet, ${month}`], [],
+        ['SL', 'ID', 'Name', 'Post', 'Working', 'Present', 'Absent', 'Late', 'Salary', 'Deduction', 'Net payable', 'Signature']];
+      let salary = 0, cut = 0, net = 0;
+      list.sort((a, b) => a.id.localeCompare(b.id)).forEach((u, i) => {
+        const st = analyzeAttendance(u.id, month), pay = calculatePayroll(u, st);
+        salary += pay.baseSalary; cut += pay.totalDeduction; net += pay.netPayable;
+        rows.push([i + 1, u.id, u.name, u.dept, st.workingDays, st.presentDays, st.absentDays, st.lateDays, pay.baseSalary, pay.totalDeduction, pay.netPayable, '']);
+      });
+      rows.push(['', '', 'TOTAL', '', '', '', '', '', salary, cut, net, '']);
+      triggerCSVDownload(`${shift.replace(/ /g, '_')}_Salary_${month}.csv`, rows);
+    }
+
+    function uploadPhoto(input) {
+      const file = input.files[0];
+      input.value = '';
+      if (!file) return;
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => {
+        const c = document.createElement('canvas'), side = Math.min(img.width, img.height);
+        c.width = c.height = 320;
+        const x = c.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0, 0, 320, 320);
+        x.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 320, 320);
+        URL.revokeObjectURL(url);
+        stopCam();
+        photoData = c.toDataURL('image/jpeg', 0.7);
+        $('shot').src = photoData; $('shot').classList.remove('hidden');
+        $('cam-btn').textContent = 'Use camera instead';
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); showToast('This file is not a usable picture.', 'error'); };
+      img.src = url;
+    }
 
     // Boot
     getDB();
