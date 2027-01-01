@@ -552,7 +552,7 @@
         <button type="button" class="btn btn-outline btn-block" onclick="switchLoginMode('SIGNUP')">New here? Sign up</button>
         </form>
 
-        <form id="form-signup" class="hidden" onsubmit="submitSignup(event)"><div class="form-group"><label class="form-label">Full name</label><input type="text" id="s-name" class="form-control" required></div><div class="form-group"><label class="form-label">Password (at least 4 characters)</label><input type="password" id="s-pass" class="form-control" required minlength="4"></div><div class="form-group"><label class="form-label">Post (your ID is created automatically)</label><select id="s-dept" class="form-control" required onchange="toggleLevel()"><option value="">Select your post</option><option>Morning Shift</option><option>Day Shift</option><option>High School</option><option>Staff</option><option>Front Desk</option><option>Security Guard</option></select></div><div class="form-group hidden" id="level-box"><label class="form-label" id="level-label">Teacher level</label><select id="s-level" class="form-control"><option value="">Select level</option><option>Senior Teacher</option><option>Assistant Teacher</option></select></div><div class="form-group"><label class="form-label">Mobile number</label><input type="tel" id="s-phone" class="form-control" required></div><div class="form-group"><label class="form-label">Email</label><input type="email" id="s-email" class="form-control" ></div><div class="form-group"><label class="form-label">Father's name</label><input type="text" id="s-father" class="form-control" required></div><div class="form-group"><label class="form-label">Mother's name</label><input type="text" id="s-mother" class="form-control" required></div><div class="form-group"><label class="form-label">Date of birth</label><input type="date" id="s-dob" class="form-control" required></div><div class="form-group"><label class="form-label">NID / Birth registration number</label><input type="text" id="s-nid" class="form-control" required></div><div class="form-group"><label class="form-label">Blood group</label><input type="text" id="s-blood" class="form-control" ></div><div class="form-group"><label class="form-label">Address</label><input type="text" id="s-address" class="form-control" required></div><div class="form-group"><label class="form-label">Emergency contact number</label><input type="tel" id="s-emergency" class="form-control" required></div><div class="form-group"><label class="form-label">Joining date</label><input type="date" id="s-join" class="form-control" required></div><div class="form-group"><label class="form-label">Photo</label>
+        <form id="form-signup" class="hidden" onsubmit="submitSignup(event)"><div class="form-group"><label class="form-label">Full name</label><input type="text" id="s-name" class="form-control" required></div><div class="form-group"><label class="form-label">Password (at least 4 characters)</label><input type="password" id="s-pass" class="form-control" required minlength="4"></div><div class="form-group"><label class="form-label">Post (your ID is created automatically)</label><select id="s-dept" class="form-control" required onchange="toggleLevel()"><option value="">Select your post</option><option>Academic Director</option><option>Co-ordinator</option><option>Class Teacher</option><option>Senior Teacher</option><option>Assistant Teacher</option><option>Front Desk</option><option>Maid</option><option>Security Guard</option></select></div><div class="form-group hidden" id="level-box"><label class="form-label">Section</label><select id="s-level" class="form-control"><option value="">Select section</option><option>Morning Shift</option><option>Day Shift</option><option>Morning and Day Shift</option><option>High School</option></select></div><div class="form-group"><label class="form-label">Mobile number</label><input type="tel" id="s-phone" class="form-control" required></div><div class="form-group"><label class="form-label">Email</label><input type="email" id="s-email" class="form-control" ></div><div class="form-group"><label class="form-label">Father's name</label><input type="text" id="s-father" class="form-control" required></div><div class="form-group"><label class="form-label">Mother's name</label><input type="text" id="s-mother" class="form-control" required></div><div class="form-group"><label class="form-label">Date of birth</label><input type="date" id="s-dob" class="form-control" required></div><div class="form-group"><label class="form-label">NID / Birth registration number</label><input type="text" id="s-nid" class="form-control" required></div><div class="form-group"><label class="form-label">Blood group</label><input type="text" id="s-blood" class="form-control" ></div><div class="form-group"><label class="form-label">Address</label><input type="text" id="s-address" class="form-control" required></div><div class="form-group"><label class="form-label">Emergency contact number</label><input type="tel" id="s-emergency" class="form-control" required></div><div class="form-group"><label class="form-label">Joining date</label><input type="date" id="s-join" class="form-control" required></div><div class="form-group"><label class="form-label">Photo</label>
 <video id="cam" autoplay playsinline muted class="hidden" style="width:100%;border-radius:12px;transform:scaleX(-1)"></video>
 <img id="shot" class="hidden" alt="Your photo" style="width:100%;border-radius:12px">
 <button type="button" id="cam-btn" class="btn btn-dark btn-block" onclick="camAction()">Start camera</button>
@@ -2419,29 +2419,29 @@
       }
       const open = [...box.querySelectorAll('details')].map(d => d.open);
       box.innerHTML = `<h3 style="grid-column:1/-1">Today: ${TODAY_ISO}${off ? ' (Holiday)' : ''}</h3>`
-        + SHIFTS.map(sh => card(`${sh}<br>Senior ${count(sh + ' - Senior Teacher')}, Assistant ${count(sh + ' - Assistant Teacher')}`, list.filter(u => String(u.dept).startsWith(sh)).length, '#7c3aed')).join('')
-        + card('Staff', count('Staff'), '#0891b2') + card('Front Desk', count('Front Desk'), '#d4af37')
-        + card('Security Guard', list.filter(u => String(u.dept).startsWith('Security Guard')).length, '#475569') + card('Present today', present.length, '#16a34a') + card('Absent / not in yet', absent.length, '#dc2626')
+        + POSTS.map(x => card(x, list.filter(u => String(u.dept).split(' - ')[0] === x).length, '#2563eb')).join('') + SHIFTS.map(sh => card(sh, list.filter(u => inShift(u, sh)).length, '#7c3aed')).join('') + card('Present today', present.length, '#16a34a') + card('Absent / not in yet', absent.length, '#dc2626')
         + card('Late today', late.length, '#ea580c') + card('Total monthly salary', '৳' + total.toLocaleString('en-IN'), '#0f2447')
         + [...SHIFTS, 'Others'].map(sh => `<button type="button" class="btn btn-primary" style="grid-column:1/-1" onclick="exportShiftSalary('${sh}')">Download ${sh} salary sheet</button>`).join('')
         + names('Who is absent', absent) + names('Who is late', late);
       box.querySelectorAll('details').forEach((d, i) => d.open = !!open[i]);
     };
 
-    const SHIFTS = ['Morning Shift', 'Day Shift', 'High School'];
+    const SHIFTS = ['Morning Shift', 'Day Shift', 'Morning and Day Shift', 'High School'];
+    const POSTS = ['Academic Director', 'Co-ordinator', 'Class Teacher', 'Senior Teacher', 'Assistant Teacher', 'Front Desk', 'Maid', 'Security Guard'];
+    const inShift = (u, sh) => !String(u.dept).startsWith('Security Guard') && String(u.dept).endsWith(' - ' + sh);
     function toggleLevel() {
-      const post = $('s-dept').value, guard = post === 'Security Guard';
-      const show = guard || SHIFTS.includes(post);
-      $('level-label').textContent = guard ? 'Shift' : 'Teacher level';
-      $('s-level').innerHTML = [''].concat(guard ? ['Morning Shift', 'Day Shift'] : ['Senior Teacher', 'Assistant Teacher']).map(v => `<option value="${v}">${v || 'Select'}</option>`).join('');
-      $('level-box').classList.toggle('hidden', !show);
-      $('s-level').required = show;
+      const post = $('s-dept').value;
+      const list = post === 'Security Guard' ? ['Day Shift', 'Night Shift']
+        : ['Co-ordinator', 'Class Teacher', 'Senior Teacher', 'Assistant Teacher'].includes(post) ? SHIFTS : [];
+      $('level-box').classList.toggle('hidden', !list.length);
+      $('s-level').required = list.length > 0;
+      $('s-level').innerHTML = '<option value="">Select section</option>' + list.map(v => `<option>${v}</option>`).join('');
     }
 
     function exportShiftSalary(shift) {
       if (!activeUser || activeUser.role !== 'ADMIN') return;
       const month = $('admin-month').value || TODAY_ISO.slice(0, 7);
-      const list = getDB().users.filter(u => u.role === 'USER' && (shift === 'Others' ? !SHIFTS.some(x => String(u.dept).startsWith(x)) : String(u.dept).startsWith(shift)));
+      const list = getDB().users.filter(u => u.role === 'USER' && (shift === 'Others' ? !SHIFTS.some(x => inShift(u, x)) : inShift(u, shift)));
       if (!list.length) return showToast(`No one in ${shift} yet`, 'info');
       const rows = [['Newcastle International School'], [`${shift} salary sheet, ${month}`], [],
         ['SL', 'ID', 'Name', 'Post', 'Working', 'Present', 'Absent', 'Late', 'Salary', 'Deduction', 'Net payable', 'Signature']];
